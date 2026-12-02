@@ -11,7 +11,7 @@ Site de loja de moda (masculino, feminino, acessórios e esportes) com busca din
 
 ## Como rodar
 
-Pré-requisito: [Node.js](https://nodejs.org) 22.13 ou mais recente.
+Pré-requisito: [Node.js](https://nodejs.org) 24 ou mais recente.
 
 ```bash
 npm install
@@ -29,8 +29,8 @@ Depois, abra http://localhost:3000 no navegador.
 
 ```
 backend/
-  db.js        conexão com o SQLite e criação da tabela
-  seed.js      cadastra os produtos no banco
+  db.js        conexão com o SQLite, tabela e lista de produtos
+  seed.js      restaura a lista original de produtos (npm run seed)
   server.js    servidor Express e rota da API
 css/           estilos
 img/           imagens

@@ -2,12 +2,11 @@
   "name": "ma_multmarcas",
   "version": "1.0.0",
   "description": "",
-  "main": "index.js",
+  "main": "backend/server.js",
   "scripts": {
     "dev": "node --watch backend/server.js",
     "start": "node backend/server.js",
-    "seed": "node backend/seed.js",
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "seed": "node backend/seed.js"
   },
   "repository": {
     "type": "git",
@@ -16,13 +15,13 @@
   "keywords": [],
   "author": "",
   "license": "ISC",
-  "type": "commonjs",
+  "type": "module",
   "bugs": {
     "url": "https://github.com/hllivia/Ma_Multmarcas/issues"
   },
   "homepage": "https://github.com/hllivia/Ma_Multmarcas#readme",
   "engines": {
-    "node": ">=22.13"
+    "node": ">=24"
   },
   "dependencies": {
     "express": "^5.3.0"

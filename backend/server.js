@@ -1,21 +1,16 @@
-const path = require('path');
-const express = require('express');
-const { db, normalizar } = require('./db');
-const { semearSeVazio } = require('./seed');
+import { join } from 'node:path';
+import express from 'express';
+import { db, normalizar } from './db.js';
 
-const PORTA = process.env.PORT || 3000;
-const RAIZ = path.join(__dirname, '..');
-const PASTAS_PUBLICAS = ['css', 'img', 'js', 'pages'];
-
-semearSeVazio();
+const PORTA = process.env.PORT ?? 3000;
+const RAIZ = join(import.meta.dirname, '..');
 
 const app = express();
 
-for (const pasta of PASTAS_PUBLICAS) {
-  app.use(`/${pasta}`, express.static(path.join(RAIZ, pasta)));
+for (const pasta of ['css', 'img', 'js', 'pages']) {
+  app.use(`/${pasta}`, express.static(join(RAIZ, pasta)));
 }
-
-app.get('/', (req, res) => res.sendFile(path.join(RAIZ, 'index.html')));
+app.get('/', (req, res) => res.sendFile(join(RAIZ, 'index.html')));
 
 app.get('/api/busca', (req, res) => {
   const termos = normalizar(req.query.q ?? '').split(/\s+/).filter(Boolean);
