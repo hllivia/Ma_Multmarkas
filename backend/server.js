@@ -1,29 +1,37 @@
 const path = require('path');
 const express = require('express');
 const { db, normalizar } = require('./db');
+const { semearSeVazio } = require('./seed');
+
+const PORTA = process.env.PORT || 3000;
+const RAIZ = path.join(__dirname, '..');
+const PASTAS_PUBLICAS = ['css', 'img', 'js', 'pages'];
+
+semearSeVazio();
 
 const app = express();
-const raiz = path.join(__dirname, '..');
 
-// Serve só as pastas do site (não a raiz inteira, senão expõe node_modules, .git e o banco)
-for (const pasta of ['css', 'img', 'js', 'pages']) {
-  app.use('/' + pasta, express.static(path.join(raiz, pasta)));
+for (const pasta of PASTAS_PUBLICAS) {
+  app.use(`/${pasta}`, express.static(path.join(RAIZ, pasta)));
 }
-app.get('/', (req, res) => res.sendFile(path.join(raiz, 'index.html')));
 
-// GET /api/busca?q=bolsa luxo
+app.get('/', (req, res) => res.sendFile(path.join(RAIZ, 'index.html')));
+
 app.get('/api/busca', (req, res) => {
-  const palavras = normalizar(req.query.q ?? '').split(/\s+/).filter(Boolean);
-  if (palavras.length === 0) return res.json([]);
+  const termos = normalizar(req.query.q ?? '').split(/\s+/).filter(Boolean);
+  if (termos.length === 0) return res.json([]);
 
-  // cada palavra precisa aparecer em "busca" (AND), usando ? para evitar SQL injection
-  const condicoes = palavras.map(() => 'instr(busca, ?) > 0').join(' AND ');
+  const filtro = termos.map(() => 'instr(busca, ?) > 0').join(' AND ');
   const produtos = db
-    .prepare(`SELECT id, nome, tipo, preco, preco_promocional, imagem, pagina
-              FROM produtos WHERE ${condicoes} ORDER BY nome`)
-    .all(...palavras);
+    .prepare(`
+      SELECT id, nome, tipo, preco, preco_promocional, imagem, pagina
+      FROM produtos
+      WHERE ${filtro}
+      ORDER BY nome
+    `)
+    .all(...termos);
 
   res.json(produtos);
 });
 
-app.listen(3000, () => console.log('Rodando em http://localhost:3000'));
+app.listen(PORTA, () => console.log(`Rodando em http://localhost:${PORTA}`));

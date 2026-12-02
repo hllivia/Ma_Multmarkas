@@ -1,7 +1,7 @@
 const path = require('path');
-const Database = require('better-sqlite3');
+const { DatabaseSync } = require('node:sqlite');
 
-const db = new Database(path.join(__dirname, 'loja.db'));
+const db = new DatabaseSync(path.join(__dirname, 'loja.db'));
 
 db.exec(`
   CREATE TABLE IF NOT EXISTS produtos (
@@ -17,9 +17,7 @@ db.exec(`
   )
 `);
 
-// minúsculas e sem acento: "Macacão" vira "macacao"
-function normalizar(texto) {
-  return String(texto).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim();
-}
+const normalizar = (texto) =>
+  String(texto).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim();
 
 module.exports = { db, normalizar };

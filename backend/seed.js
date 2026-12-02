@@ -1,6 +1,5 @@
 const { db, normalizar } = require('./db');
 
-// [id, nome, tipo, categoria, preço, preço promocional, imagem]
 const produtos = [
   [1, 'Camiseta feminina Slim', 'Blusas', 'feminino', 60.00, null, 'blusa_feminina.jpg'],
   [2, 'Camiseta básica masculina', 'Camisetas', 'masculino', 75.00, null, 'camisa_masculina.jpg'],
@@ -22,22 +21,39 @@ const produtos = [
   [18, 'Camisa polo manga longa', 'Camisas', 'masculino', 110.90, null, 'camisa_polo.jpg'],
 ];
 
-db.exec('DELETE FROM produtos'); // pode rodar de novo sem duplicar
+function semear() {
+  const inserir = db.prepare(`
+    INSERT INTO produtos (id, nome, tipo, categoria, preco, preco_promocional, imagem, pagina, busca)
+    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+  `);
 
-const inserir = db.prepare(`
-  INSERT INTO produtos (id, nome, tipo, categoria, preco, preco_promocional, imagem, pagina, busca)
-  VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
-`);
-
-db.transaction(() => {
-  for (const [id, nome, tipo, categoria, preco, promo, img] of produtos) {
-    inserir.run(
-      id, nome, tipo, categoria, preco, promo,
-      `/img/${img}`,                         // caminho absoluto: funciona em qualquer página
-      `/pages/${categoria}.html#produto-${id}`,
-      normalizar(`${nome} ${tipo} ${categoria}`)
-    );
+  db.exec('BEGIN');
+  try {
+    db.exec('DELETE FROM produtos');
+    for (const [id, nome, tipo, categoria, preco, promo, imagem] of produtos) {
+      inserir.run(
+        id, nome, tipo, categoria, preco, promo,
+        `/img/${imagem}`,
+        `/pages/${categoria}.html#produto-${id}`,
+        normalizar(`${nome} ${tipo} ${categoria}`),
+      );
+    }
+    db.exec('COMMIT');
+  } catch (erro) {
+    db.exec('ROLLBACK');
+    throw erro;
   }
-})();
 
-console.log('Produtos cadastrados:', produtos.length);
+  return produtos.length;
+}
+
+function semearSeVazio() {
+  const { total } = db.prepare('SELECT COUNT(*) AS total FROM produtos').get();
+  if (total === 0) semear();
+}
+
+if (require.main === module) {
+  console.log(`Produtos cadastrados: ${semear()}`);
+}
+
+module.exports = { semear, semearSeVazio };

@@ -7,21 +7,23 @@ Site de loja de moda (masculino, feminino, acessórios e esportes) com busca din
 - HTML e CSS
 - JavaScript (front-end)
 - Node.js com Express
-- SQLite (better-sqlite3)
+- SQLite (módulo nativo `node:sqlite`)
 
 ## Como rodar
 
-Pré-requisito: [Node.js](https://nodejs.org) instalado.
+Pré-requisito: [Node.js](https://nodejs.org) 22.13 ou mais recente.
 
 ```bash
 npm install
-node backend/seed.js
-npm start
+npm run dev
 ```
 
 Depois, abra http://localhost:3000 no navegador.
 
-O comando `node backend/seed.js` cria o banco de dados e cadastra os produtos. Só precisa rodar na primeira vez, ou quando quiser restaurar os produtos.
+- `npm run dev` inicia o servidor e o reinicia automaticamente ao salvar arquivos do backend.
+- `npm start` inicia o servidor sem reinício automático.
+- Na primeira execução o banco (`backend/loja.db`) é criado e os produtos são cadastrados automaticamente.
+- `npm run seed` restaura a lista de produtos original.
 
 ## Estrutura
 
