@@ -30,7 +30,15 @@ function paraProduto(linha) {
   };
 }
 
-export function listarProdutos({ q } = {}) {
+export function listarProdutos({
+  q,
+  categoria,
+  oferta = false,
+  destaque = false,
+  maisVendidos = false,
+  page = 1,
+  limit = 20,
+} = {}) {
   const condicoes = ['p.ativo = 1'];
   const parametros = [];
 
@@ -40,15 +48,36 @@ export function listarProdutos({ q } = {}) {
     parametros.push(termo);
   }
 
+  if (categoria) {
+    condicoes.push('c.slug = ?');
+    parametros.push(categoria);
+  }
+  if (oferta) condicoes.push('p.preco_promo_centavos IS NOT NULL');
+  if (destaque) condicoes.push('p.destaque = 1');
+  if (maisVendidos) condicoes.push('p.mais_vendido = 1');
+
+  const where = condicoes.join(' AND ');
+  const deslocamento = (page - 1) * limit;
+
+  const { total } = db
+    .prepare(`
+      SELECT COUNT(*) AS total
+      FROM produtos p
+      JOIN categorias c ON c.id = p.categoria_id
+      WHERE ${where}
+    `)
+    .get(...parametros);
+
   const linhas = db
     .prepare(`
       SELECT ${COLUNAS}
       FROM produtos p
       JOIN categorias c ON c.id = p.categoria_id
-      WHERE ${condicoes.join(' AND ')}
-      ORDER BY p.nome
+      WHERE ${where}
+      ORDER BY p.id
+      LIMIT ? OFFSET ?
     `)
-    .all(...parametros);
+    .all(...parametros, limit, deslocamento);
 
-  return linhas.map(paraProduto);
+  return { itens: linhas.map(paraProduto), total };
 }

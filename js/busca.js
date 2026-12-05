@@ -18,7 +18,7 @@ async function buscar() {
   titulo.textContent = `Resultados para "${q}"`; // textContent, não innerHTML (evita XSS)
 
   try {
-    const { itens: produtos } = await api.get('/produtos?q=' + encodeURIComponent(q));
+    const { itens: produtos, total } = await api.get('/produtos?q=' + encodeURIComponent(q));
 
     aviso.textContent = produtos.length
       ? `${produtos.length} produto(s) encontrado(s).`
