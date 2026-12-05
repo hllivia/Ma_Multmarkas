@@ -1,7 +1,7 @@
 import { join } from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
 
-export const db = new DatabaseSync(join(import.meta.dirname, 'loja.db'));
+export const db = new DatabaseSync(join(import.meta.dirname, '..', '..', 'loja.db'));
 
 db.exec(`
   CREATE TABLE IF NOT EXISTS produtos (
