@@ -1,6 +1,6 @@
 import { Router } from 'express';
 import { ErroHttp } from '../../middlewares/erros.js';
-import { listarProdutos } from './repositorio.js';
+import { listarCategorias, listarProdutos } from './repositorio.js';
 
 export const rotasCatalogo = Router();
 
@@ -31,4 +31,9 @@ rotasCatalogo.get('/produtos', (req, res) => {
   });
 
   res.json({ itens, total, page });
+});
+
+rotasCatalogo.get('/categorias', (req, res) => {
+  const itens = listarCategorias();
+  res.json({ itens, total: itens.length });
 });

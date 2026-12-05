@@ -81,3 +81,7 @@ export function listarProdutos({
 
   return { itens: linhas.map(paraProduto), total };
 }
+
+export function listarCategorias() {
+  return db.prepare('SELECT id, nome, slug FROM categorias ORDER BY id').all();
+}
