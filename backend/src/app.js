@@ -1,11 +1,15 @@
 import { join } from 'node:path';
 import express from 'express';
-import { db, normalizar } from './db.js';
+import { db, normalizar } from './config/banco.js';
+import { rotaNaoEncontrada, tratarErros } from './middlewares/erros.js';
+import cors from 'cors';
+import { env } from './config/env.js';
 
-const PORTA = process.env.PORT ?? 3000;
-const RAIZ = join(import.meta.dirname, '..');
+const RAIZ = join(import.meta.dirname, '..', '..');
 
-const app = express();
+export const app = express();
+
+app.use(cors({ origin: env.frontendOrigin }));
 
 for (const pasta of ['css', 'img', 'js', 'pages']) {
   app.use(`/${pasta}`, express.static(join(RAIZ, pasta)));
@@ -29,4 +33,5 @@ app.get('/api/busca', (req, res) => {
   res.json(produtos);
 });
 
-app.listen(PORTA, () => console.log(`Rodando em http://localhost:${PORTA}`));
+app.use('/api', rotaNaoEncontrada);
+app.use(tratarErros);
