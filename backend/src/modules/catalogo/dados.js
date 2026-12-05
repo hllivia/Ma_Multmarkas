@@ -27,3 +27,24 @@ export const produtos = [
   { id: 17, nome: 'Calça jeans wide leg', tipo: 'Calças', categoria: 'feminino', preco: 12090, imagem: 'calca_feminina.jpg', maisVendido: true },
   { id: 18, nome: 'Camisa polo manga longa', tipo: 'Camisas', categoria: 'masculino', preco: 11090, imagem: 'camisa_polo.jpg', maisVendido: true },
 ];
+
+export const descricoes = {
+  1: 'Camiseta slim em malha macia e leve, com caimento ajustado ao corpo. Ótima para compor looks casuais no dia a dia.',
+  2: 'Camiseta básica de algodão com gola reforçada e toque confortável. Combina com qualquer ocasião.',
+  3: 'Bolsa de tamanho médio com compartimentos internos e carteira inclusa. Alça ajustável para usar no ombro ou transversal.',
+  4: 'Bermuda esportiva leve e respirável, com cós elástico e secagem rápida. Ideal para treinos e passeios.',
+  5: 'Vestido leve e fluido, perfeito para os dias quentes. Tecido fresco com acabamento delicado.',
+  6: 'Boné preto com aba curva e regulagem traseira. Tamanho único.',
+  7: 'Macacão azul com modelagem elegante e tecido com ótimo caimento. Uma peça só para um look completo.',
+  8: 'Bermuda de alfaiataria em sarja, com corte reto e bolsos laterais. Visual casual com acabamento refinado.',
+  9: 'Bolsa sofisticada com acabamento premium e ferragens douradas. Espaço interno generoso.',
+  10: 'Tênis de corrida com amortecimento macio e cabedal respirável. Conforto para treinar ou usar no dia a dia.',
+  11: 'Relógio masculino resistente, com visor de fácil leitura e pulseira durável.',
+  12: 'Jaqueta com forro interno e fechamento frontal. Proteção e estilo para os dias mais frescos.',
+  13: 'Conjunto de colar e brincos com banho dourado e brilho delicado. Presenteie ou combine com seus looks favoritos.',
+  14: 'Conjunto de camisa e bermuda em tom bege, com tecido leve e fresco para o verão.',
+  15: 'Sandália rasteira com detalhes em brilho e palmilha macia. Perfeita para compor looks de verão.',
+  16: 'Óculos de sol modelo aviador com lentes escuras e proteção UV. Armação leve e resistente.',
+  17: 'Calça jeans de perna larga e cintura alta. Modelagem moderna e confortável.',
+  18: 'Camisa polo de manga longa em piquet, com gola estruturada e ótimo acabamento.',
+};

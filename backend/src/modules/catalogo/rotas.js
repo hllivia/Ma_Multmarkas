@@ -1,6 +1,6 @@
 import { Router } from 'express';
 import { ErroHttp } from '../../middlewares/erros.js';
-import { listarCategorias, listarProdutos } from './repositorio.js';
+import { buscarProdutoPorId, listarCategorias, listarProdutos } from './repositorio.js';
 
 export const rotasCatalogo = Router();
 
@@ -31,6 +31,17 @@ rotasCatalogo.get('/produtos', (req, res) => {
   });
 
   res.json({ itens, total, page });
+});
+
+rotasCatalogo.get('/produtos/:id', (req, res) => {
+  const id = inteiroPositivo(req.params.id, 'id');
+  const produto = buscarProdutoPorId(id);
+
+  if (!produto) {
+    throw new ErroHttp(404, 'PRODUTO_NAO_ENCONTRADO', `Produto ${id} não encontrado.`);
+  }
+
+  res.json(produto);
 });
 
 rotasCatalogo.get('/categorias', (req, res) => {

@@ -85,3 +85,31 @@ export function listarProdutos({
 export function listarCategorias() {
   return db.prepare('SELECT id, nome, slug FROM categorias ORDER BY id').all();
 }
+
+export function buscarProdutoPorId(id) {
+  const linha = db
+    .prepare(`
+      SELECT ${COLUNAS}, p.descricao
+      FROM produtos p
+      JOIN categorias c ON c.id = p.categoria_id
+      WHERE p.id = ? AND p.ativo = 1
+    `)
+    .get(id);
+
+  if (!linha) return null;
+
+  const imagens = db
+    .prepare('SELECT url, ordem FROM produto_imagens WHERE produto_id = ? ORDER BY ordem')
+    .all(id);
+
+  const variacoes = db
+    .prepare('SELECT id, tamanho, cor, estoque, sku FROM variacoes WHERE produto_id = ? ORDER BY id')
+    .all(id);
+
+  return {
+    ...paraProduto(linha),
+    descricao: linha.descricao,
+    imagens,
+    variacoes,
+  };
+}
