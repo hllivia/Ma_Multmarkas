@@ -78,3 +78,20 @@ Erros: 400 `PARAMETRO_INVALIDO` (id que não é inteiro positivo) e
 - Itens do carrinho referenciam `variacoes[].id`, e não produto + tamanho.
 - Validar a quantidade contra `variacoes[].estoque`.
 - Nunca confiar em preço enviado pelo navegador: o servidor busca o preço do produto na hora de criar o pedido e o congela em `ItemPedido`.
+
+## GET /api/config  (pronto, F12)
+
+Dados públicos da loja. Resposta 200:
+
+```json
+{
+  "barraPromocional": ["Frete grátis para entregas locais", "Parcele em até 6x"],
+  "whatsapp": "(87) 98172-0047",
+  "whatsappNumero": "5587981720047",
+  "endereco": "Rua Deolinda Silveste, 70A",
+  "atendimento": "8h às 12h e 14h às 18h",
+  "formasPagamento": ["Visa", "Mastercard", "Elo", "Pix"]
+}
+```
+
+Regra de frete grátis local (usada no checkout, Dev 3): a barra promocional informa o texto, mas o cálculo do frete é feito no backend.
