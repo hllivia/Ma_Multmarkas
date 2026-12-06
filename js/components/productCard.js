@@ -1,7 +1,7 @@
-const moeda = (centavos) =>
+export const moeda = (centavos) =>
   (centavos / 100).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
 
-function escapar(texto) {
+export function escapar(texto) {
   return String(texto)
     .replaceAll('&', '&amp;')
     .replaceAll('<', '&lt;')
@@ -15,7 +15,7 @@ export function criarCard(produto) {
   const preco = emOferta
     ? `<del>${moeda(produto.precoCentavos)}</del> <strong>${moeda(produto.precoPromoCentavos)}</strong>`
     : `<strong>${moeda(produto.precoCentavos)}</strong>`;
-  const link = `/pages/${produto.categoria.slug}.html#produto-${produto.id}`;
+    const link = `/pages/produto.html?id=${produto.id}`;
 
   return `
     <li class="product-card">

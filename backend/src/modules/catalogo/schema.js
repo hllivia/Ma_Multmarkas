@@ -24,11 +24,29 @@ export function criarTabelas() {
       busca TEXT NOT NULL,
       CHECK (preco_promo_centavos IS NULL OR preco_promo_centavos < preco_centavos)
     );
+
+    CREATE TABLE IF NOT EXISTS produto_imagens (
+      id INTEGER PRIMARY KEY,
+      produto_id INTEGER NOT NULL REFERENCES produtos(id) ON DELETE CASCADE,
+      url TEXT NOT NULL,
+      ordem INTEGER NOT NULL DEFAULT 1
+    );
+
+    CREATE TABLE IF NOT EXISTS variacoes (
+      id INTEGER PRIMARY KEY,
+      produto_id INTEGER NOT NULL REFERENCES produtos(id) ON DELETE CASCADE,
+      tamanho TEXT NOT NULL,
+      cor TEXT,
+      estoque INTEGER NOT NULL DEFAULT 0 CHECK (estoque >= 0),
+      sku TEXT NOT NULL UNIQUE
+    );
   `);
 }
 
 export function removerTabelas() {
   db.exec(`
+    DROP TABLE IF EXISTS variacoes;
+    DROP TABLE IF EXISTS produto_imagens;
     DROP TABLE IF EXISTS produtos;
     DROP TABLE IF EXISTS categorias;
   `);

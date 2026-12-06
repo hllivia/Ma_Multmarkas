@@ -80,69 +80,6 @@
         </section>
     </main>
 
-    <div class="modal" id="produto-4" role="dialog" aria-modal="true" aria-labelledby="titulo-4">
-        <a class="modal-backdrop" href="#item-4" tabindex="-1" aria-hidden="true"></a>
-        <article class="modal-dialog">
-            <a class="modal-close" href="#item-4" aria-label="Fechar">×</a>
-            <div class="modal-media"><img src="../img/bermuda_masculina.jpg" alt="Bermuda esportiva"></div>
-            <div class="modal-body">
-                <p class="product-card-type">Bermudas</p>
-                <h2 id="titulo-4">Bermuda esportiva</h2>
-                <p class="price"><strong>R$ 80,00</strong></p>
-                <p>Bermuda esportiva leve e respirável, com cós elástico e secagem rápida. Ideal para treinos e passeios.</p>
-                <form class="modal-form" action="carrinho.html">
-                    <input type="hidden" name="produto" value="4">
-                    <fieldset>
-                        <legend>Tamanho</legend>
-                        <div class="sizes">
-                            <label><input type="radio" name="tamanho" value="P">P</label>
-                            <label><input type="radio" name="tamanho" value="M" checked>M</label>
-                            <label><input type="radio" name="tamanho" value="G">G</label>
-                            <label><input type="radio" name="tamanho" value="GG">GG</label>
-                        </div>
-                    </fieldset>
-                    <div class="field field-qty">
-                        <label class="field-label" for="qtd-4">Quantidade</label>
-                        <input type="number" id="qtd-4" name="quantidade" value="1" min="1" max="10">
-                    </div>
-                    <button class="btn" type="submit">Adicionar ao carrinho</button>
-                </form>
-            </div>
-        </article>
-    </div>
-
-    <div class="modal" id="produto-10" role="dialog" aria-modal="true" aria-labelledby="titulo-10">
-        <a class="modal-backdrop" href="#item-10" tabindex="-1" aria-hidden="true"></a>
-        <article class="modal-dialog">
-            <a class="modal-close" href="#item-10" aria-label="Fechar">×</a>
-            <div class="modal-media"><img src="../img/tenis_feminino.jpg" alt="Tênis Nike Revolution feminino"></div>
-            <div class="modal-body">
-                <p class="product-card-type">Calçados</p>
-                <h2 id="titulo-10">Tênis Nike Revolution feminino</h2>
-                <p class="price"><del>R$ 300,00</del> <strong>R$ 214,99</strong></p>
-                <p>Tênis de corrida com amortecimento macio e cabedal respirável. Conforto para treinar ou usar no dia a dia.</p>
-                <form class="modal-form" action="carrinho.html">
-                    <input type="hidden" name="produto" value="10">
-                    <fieldset>
-                        <legend>Número</legend>
-                        <div class="sizes">
-                            <label><input type="radio" name="tamanho" value="35">35</label>
-                            <label><input type="radio" name="tamanho" value="36" checked>36</label>
-                            <label><input type="radio" name="tamanho" value="37">37</label>
-                            <label><input type="radio" name="tamanho" value="38">38</label>
-                            <label><input type="radio" name="tamanho" value="39">39</label>
-                        </div>
-                    </fieldset>
-                    <div class="field field-qty">
-                        <label class="field-label" for="qtd-10">Quantidade</label>
-                        <input type="number" id="qtd-10" name="quantidade" value="1" min="1" max="10">
-                    </div>
-                    <button class="btn" type="submit">Adicionar ao carrinho</button>
-                </form>
-            </div>
-        </article>
-    </div>
-
     <footer class="site-footer">
         <div class="site-footer-grid container">
             <section>
@@ -174,5 +111,7 @@
         <p class="site-footer-copy">© 2026 MA MultMarkas Store. Todos os direitos reservados.</p>
     </footer>
     <script type="module" src="/js/categoria.js"></script>
+<script type="module" src="/js/loja.js"></script>
+
 </body>
 </html>
