@@ -12,6 +12,7 @@
     <link rel="stylesheet" href="../css/layout.css">
     <link rel="stylesheet" href="../css/components.css">
     <link rel="stylesheet" href="../css/pages.css">
+    <link rel="stylesheet" href="../css/carrinho.css">
 </head>
 <body>
     <div class="promo-bar">
@@ -63,26 +64,87 @@
     </header>
 
     <main>
-        <section class="page-banner">
-            <div class="container">
-            <ol class="breadcrumb">
-                <li><a href="../index.html">Início</a></li>
-                <li aria-current="page">Carrinho</li>
-            </ol>
-                <h1>Carrinho</h1>
-                <p>Revise os itens antes de finalizar o pedido.</p>
-            </div>
-        </section>
+    
+<p class="container" id="aviso-carrinho" role="status"></p>
 
-        <section class="container cart-empty" aria-label="Itens do carrinho">
-            <img src="../img/carrinho_compras.png" alt="">
-            <h2>Seu carrinho está vazio</h2>
-            <p>Escolha seus produtos favoritos e eles aparecerão aqui.</p>
-            <div class="cart-empty-actions">
-                <a class="btn" href="feminino.html">Moda feminina</a>
-                <a class="btn btn-outline" href="masculino.html">Moda masculina</a>
+<section class="container cart-empty"
+         id="carrinho-vazio" hidden>
+
+    <img src="../img/carrinho_compras.png" alt="">
+
+    <h2>Seu carrinho está vazio</h2>
+
+    <p>Escolha seus produtos favoritos e eles aparecerão aqui.</p>
+
+    <div class="cart-empty-actions">
+
+        <a class="btn" href="feminino.html">
+            Moda feminina
+        </a>
+
+        <a class="btn btn-outline" href="masculino.html">
+            Moda masculina
+        </a>
+
+    </div>
+
+</section>
+
+
+<section class="section container"
+         id="carrinho-cheio" hidden>
+
+    <div class="section-header">
+        <h2>Meus produtos</h2>
+    </div>
+
+    <div class="carrinho-layout">
+
+        <ul id="lista-carrinho"></ul>
+
+        <aside class="resumo-carrinho">
+
+            <h2>Resumo do pedido</h2>
+
+            <div class="resumo-linha">
+
+                <span>Quantidade de itens</span>
+
+                <span id="quantidade-total">0</span>
+
             </div>
-        </section>
+
+            <div class="resumo-linha">
+
+                <span>Subtotal</span>
+
+                <strong id="subtotal">
+                    R$ 0,00
+                </strong>
+
+            </div>
+
+            <p class="aviso-frete">
+                O frete será calculado na finalização da compra.
+            </p>
+
+            <button class="btn"
+                    id="finalizar-compra"
+                    disabled>
+
+                Finalizar compra
+
+            </button>
+
+            <a class="btn btn-outline" href="/">
+                Continuar comprando
+            </a>
+
+        </aside>
+
+    </div>
+
+</section>
     </main>
 
     <footer class="site-footer">
@@ -114,6 +176,11 @@
             </section>
         </div>
         <p class="site-footer-copy">© 2026 MA MultMarkas Store. Todos os direitos reservados.</p>
-    </footer>
+       </footer>
+
+    <script type="module" src="/js/carrinho-header.js"></script>
+
+    <script type="module" src="/js/carrinho.js"></script>
+
 </body>
 </html>
