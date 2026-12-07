@@ -86,7 +86,7 @@ export function listarCategorias() {
   return db.prepare('SELECT id, nome, slug FROM categorias ORDER BY id').all();
 }
 
-export function buscarProdutoPorId(id) {
+export function buscarProdutoPorId(id, { incluirInativos = false } = {}) {
   const linha = db
     .prepare(`
       SELECT ${COLUNAS}, p.descricao

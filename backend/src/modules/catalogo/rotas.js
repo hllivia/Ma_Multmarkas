@@ -6,7 +6,7 @@ export const rotasCatalogo = Router();
 
 const texto = (valor) => (typeof valor === 'string' ? valor : undefined);
 
-function inteiroPositivo(valor, nome, padrao) {
+export function inteiroPositivo(valor, nome, padrao) {
   if (valor === undefined) return padrao;
   const numero = Number(valor);
   if (!Number.isInteger(numero) || numero < 1) {
