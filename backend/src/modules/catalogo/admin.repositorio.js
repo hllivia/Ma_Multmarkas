@@ -316,3 +316,8 @@ export function removerCategoria(id) {
     throw new ErroHttp(404, 'CATEGORIA_NAO_ENCONTRADA', `Categoria ${id} não encontrada.`);
   }
 }
+
+export function listarProdutosAdmin() {
+  const produtos = db.prepare('SELECT id FROM produtos ORDER BY id').all();
+  return produtos.map(({ id }) => buscarProdutoPorId(id, { incluirInativos: true }));
+}

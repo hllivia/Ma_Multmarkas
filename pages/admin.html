@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex">
+    <title>Administração | MA MultMarkas</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&display=swap">
+    <link rel="stylesheet" href="../css/base.css">
+    <link rel="stylesheet" href="../css/layout.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <link rel="stylesheet" href="../css/admin.css">
+</head>
+<body>
+    <header class="admin-header container">
+        <h1>Administração do catálogo</h1>
+        <a href="../index.html">Ver a loja</a>
+    </header>
+
+    <main class="container admin-main">
+        <form id="form-token" class="admin-token">
+            <label for="token">Token de administrador (provisório)</label>
+            <input type="password" id="token" autocomplete="off">
+            <button class="btn" type="submit">Entrar</button>
+        </form>
+
+        <p id="mensagem" class="admin-message" role="status"></p>
+
+        <section aria-labelledby="titulo-lista">
+            <h2 id="titulo-lista">Produtos</h2>
+            <div class="admin-table-wrap">
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Produto</th>
+                            <th>Preço (R$)</th>
+                            <th>Promoção (R$)</th>
+                            <th>Destaque</th>
+                            <th>Mais vendido</th>
+                            <th>Ativo</th>
+                            <th>Estoque por tamanho</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody id="lista-produtos"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <details class="admin-new">
+            <summary>Novo produto</summary>
+            <form id="form-novo" class="admin-form">
+                <label>Nome <input name="nome" required></label>
+                <label>Tipo <input name="tipo" required placeholder="Ex.: Camisetas"></label>
+                <label>Categoria <select name="categoriaId" id="novo-categoria"></select></label>
+                <label>Preço (R$) <input name="preco" required inputmode="decimal" placeholder="79,90"></label>
+                <label>Tamanhos, separados por vírgula <input name="tamanhos" placeholder="P, M, G (vazio = Único)"></label>
+                <label>Estoque inicial <input name="estoque" type="number" min="0" value="0"></label>
+                <label>Descrição <textarea name="descricao" rows="3"></textarea></label>
+                <label>Imagem <input name="imagem" type="file" accept="image/jpeg,image/png,image/webp" required></label>
+                <button class="btn" type="submit">Criar produto</button>
+            </form>
+        </details>
+    </main>
+
+    <script type="module" src="/js/admin.js"></script>
+</body>
+</html>

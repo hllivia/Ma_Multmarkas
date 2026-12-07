@@ -12,6 +12,7 @@ import {
   criarCategoria,
   criarProduto,
   criarVariacao,
+  listarProdutosAdmin,
   desativarProduto,
   removerCategoria,
   renomearCategoria,
@@ -42,6 +43,11 @@ export const rotasAdminCatalogo = Router();
 rotasAdminCatalogo.use('/admin', protegerAdmin);
 
 // Produtos
+rotasAdminCatalogo.get('/admin/produtos', (req, res) => {
+  const itens = listarProdutosAdmin();
+  res.json({ itens, total: itens.length });
+});
+
 rotasAdminCatalogo.post('/admin/produtos', (req, res) => {
   res.status(201).json(criarProduto(req.body));
 });
