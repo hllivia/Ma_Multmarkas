@@ -214,3 +214,105 @@ export function desativarProduto(id) {
     throw new ErroHttp(404, 'PRODUTO_NAO_ENCONTRADO', `Produto ${id} não encontrado.`);
   }
 }
+
+function garantirProduto(id) {
+  const produto = db.prepare('SELECT id FROM produtos WHERE id = ?').get(id);
+  if (!produto) {
+    throw new ErroHttp(404, 'PRODUTO_NAO_ENCONTRADO', `Produto ${id} não encontrado.`);
+  }
+}
+
+export function atualizarEstoque(variacaoId, corpo = {}) {
+  const estoque = inteiroNaoNegativo(corpo.estoque, 'estoque');
+
+  const variacao = db.prepare('SELECT produto_id FROM variacoes WHERE id = ?').get(variacaoId);
+  if (!variacao) {
+    throw new ErroHttp(404, 'VARIACAO_NAO_ENCONTRADA', `Variação ${variacaoId} não encontrada.`);
+  }
+
+  db.prepare('UPDATE variacoes SET estoque = ? WHERE id = ?').run(estoque, variacaoId);
+  return buscarProdutoPorId(variacao.produto_id, { incluirInativos: true });
+}
+
+export function criarVariacao(produtoId, corpo = {}) {
+  garantirProduto(produtoId);
+  const tamanho = textoNaoVazio(corpo.tamanho, 'tamanho');
+  const estoque = corpo.estoque === undefined ? 0 : inteiroNaoNegativo(corpo.estoque, 'estoque');
+
+  try {
+    db.prepare(
+      'INSERT INTO variacoes (produto_id, tamanho, estoque, sku) VALUES (?, ?, ?, ?)',
+    ).run(produtoId, tamanho, estoque, gerarSku(produtoId, tamanho));
+  } catch (err) {
+    if (String(err.message).includes('UNIQUE')) {
+      throw new ErroHttp(409, 'VARIACAO_DUPLICADA', 'Esse tamanho já existe para o produto.');
+    }
+    throw err;
+  }
+
+  return buscarProdutoPorId(produtoId, { incluirInativos: true });
+}
+
+export function adicionarImagem(produtoId, corpo = {}) {
+  garantirProduto(produtoId);
+  const url = caminhoDeImagem(corpo.url);
+
+  const { proxima } = db
+    .prepare('SELECT COALESCE(MAX(ordem), 0) + 1 AS proxima FROM produto_imagens WHERE produto_id = ?')
+    .get(produtoId);
+
+  db.prepare('INSERT INTO produto_imagens (produto_id, url, ordem) VALUES (?, ?, ?)').run(
+    produtoId,
+    url,
+    proxima,
+  );
+
+  return buscarProdutoPorId(produtoId, { incluirInativos: true });
+}
+
+export function criarCategoria(corpo = {}) {
+  const nome = textoNaoVazio(corpo.nome, 'nome');
+
+  try {
+    const { lastInsertRowid } = db
+      .prepare('INSERT INTO categorias (nome, slug) VALUES (?, ?)')
+      .run(nome, gerarSlug(nome));
+    return db
+      .prepare('SELECT id, nome, slug FROM categorias WHERE id = ?')
+      .get(Number(lastInsertRowid));
+  } catch (err) {
+    if (String(err.message).includes('UNIQUE')) {
+      throw new ErroHttp(409, 'CATEGORIA_DUPLICADA', 'Já existe uma categoria com esse nome.');
+    }
+    throw err;
+  }
+}
+
+export function renomearCategoria(id, corpo = {}) {
+  const nome = textoNaoVazio(corpo.nome, 'nome');
+
+  const { changes } = db.prepare('UPDATE categorias SET nome = ? WHERE id = ?').run(nome, id);
+  if (changes === 0) {
+    throw new ErroHttp(404, 'CATEGORIA_NAO_ENCONTRADA', `Categoria ${id} não encontrada.`);
+  }
+
+  return db.prepare('SELECT id, nome, slug FROM categorias WHERE id = ?').get(id);
+}
+
+export function removerCategoria(id) {
+  const { total } = db
+    .prepare('SELECT COUNT(*) AS total FROM produtos WHERE categoria_id = ?')
+    .get(id);
+  if (total > 0) {
+    throw new ErroHttp(
+      409,
+      'CATEGORIA_EM_USO',
+      'Não é possível remover: existem produtos nessa categoria.',
+    );
+  }
+
+  const { changes } = db.prepare('DELETE FROM categorias WHERE id = ?').run(id);
+  if (changes === 0) {
+    throw new ErroHttp(404, 'CATEGORIA_NAO_ENCONTRADA', `Categoria ${id} não encontrada.`);
+  }
+}

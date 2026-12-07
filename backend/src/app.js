@@ -15,7 +15,7 @@ export const app = express();
 app.use(cors({ origin: env.frontendOrigin }));
 app.use(express.json());
 
-for (const pasta of ['css', 'img', 'js', 'pages']) {
+for (const pasta of ['css', 'img', 'js', 'pages', 'uploads']) {
   app.use(`/${pasta}`, express.static(join(RAIZ, pasta)));
 }
 app.get('/', (req, res) => res.sendFile(join(RAIZ, 'index.html')));
