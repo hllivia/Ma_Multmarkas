@@ -15,6 +15,18 @@ export function tratarErros(err, req, res, next) {
     return res.status(err.status).json({ erro: { codigo: err.codigo, mensagem: err.message } });
   }
 
+    if (err.type === 'entity.parse.failed') {
+    return res
+      .status(400)
+      .json({ erro: { codigo: 'JSON_INVALIDO', mensagem: 'O corpo da requisição não é um JSON válido.' } });
+  }
+
+    if (err.code === 'LIMIT_FILE_SIZE') {
+    return res
+      .status(413)
+      .json({ erro: { codigo: 'ARQUIVO_GRANDE', mensagem: 'A imagem deve ter no máximo 2 MB.' } });
+  }
+
   console.error(err);
   res.status(500).json({ erro: { codigo: 'ERRO_INTERNO', mensagem: 'Erro interno do servidor' } });
 }

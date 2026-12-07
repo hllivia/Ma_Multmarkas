@@ -5,6 +5,7 @@ const COLUNAS = `
   p.preco_centavos AS precoCentavos,
   p.preco_promo_centavos AS precoPromoCentavos,
   p.destaque,
+  p.ativo,
   p.mais_vendido AS maisVendido,
   c.id AS categoriaId,
   c.nome AS categoriaNome,
@@ -22,6 +23,7 @@ function paraProduto(linha) {
     precoPromoCentavos: linha.precoPromoCentavos,
     destaque: linha.destaque === 1,
     maisVendido: linha.maisVendido === 1,
+    ativo: linha.ativo === 1,
     categoria: {
       id: linha.categoriaId,
       nome: linha.categoriaNome,
@@ -86,7 +88,7 @@ export function listarCategorias() {
   return db.prepare('SELECT id, nome, slug FROM categorias ORDER BY id').all();
 }
 
-export function buscarProdutoPorId(id) {
+export function buscarProdutoPorId(id, { incluirInativos = false } = {}) {
   const linha = db
     .prepare(`
       SELECT ${COLUNAS}, p.descricao

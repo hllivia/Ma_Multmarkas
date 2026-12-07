@@ -126,10 +126,34 @@ function ativarFormulario(produto) {
 
   form.addEventListener('change', atualizarEstoque);
 
-  form.addEventListener('submit', (evento) => {
+    form.addEventListener('submit', async (evento) => {
     evento.preventDefault();
     const variacao = variacaoEscolhida();
-    status.textContent = `Selecionado: tamanho ${variacao.tamanho}, quantidade ${quantidade.value}. O carrinho vem no próximo passo.`;
+    const unidades = Number(quantidade.value);
+
+    let carrinho;
+    try {
+      carrinho = await import('/js/carrinho-service.js');
+    } catch {
+      status.textContent = 'O carrinho está indisponível no momento.';
+      return;
+    }
+
+    try {
+      carrinho.adicionarAoCarrinho(produto.id, variacao.tamanho, unidades);
+    } catch (erro) {
+      status.textContent = erro.message;
+      return;
+    }
+
+    const link = document.createElement('a');
+    link.href = '/pages/carrinho.html';
+    link.textContent = 'Ver carrinho';
+
+    status.replaceChildren(
+      document.createTextNode(`${produto.nome} (${variacao.tamanho}) adicionado ao carrinho. `),
+      link,
+    );
   });
 
   atualizarEstoque();
