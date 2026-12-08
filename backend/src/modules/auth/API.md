@@ -83,7 +83,7 @@ Corpo: `{ "email": "...", "senha": "...", "lembrar": true }`
 Resposta 200: `{ "usuario": Usuario, "tokenAcesso": "...", "refreshToken": "..." }`
 
 Erros: 400 `DADOS_INVALIDOS`, 401 `CREDENCIAIS_INVALIDAS` (o mesmo para e-mail inexistente
-e senha errada). O limite de tentativas (429 `MUITAS_TENTATIVAS`) entra no Sprint 3.
+e senha errada). 429 `MUITAS_TENTATIVAS` quando há tentativas falhas demais (10 em 15 minutos por conexão; `LIMITE_LOGIN_TENTATIVAS` e `LIMITE_LOGIN_JANELA_MINUTOS`). Cadastro, esqueci-senha, redefinir-senha e contato também têm limite por hora e usam o mesmo código.
 
 ## POST /api/auth/refresh  (pronto)
 

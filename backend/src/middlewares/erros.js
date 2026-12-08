@@ -16,13 +16,19 @@ export function tratarErros(err, req, res, next) {
     return res.status(err.status).json({ erro: { codigo, mensagem, ...(campos && { campos }) } });
   }
 
-    if (err.type === 'entity.parse.failed') {
+  if (err.type === 'entity.parse.failed') {
     return res
       .status(400)
       .json({ erro: { codigo: 'JSON_INVALIDO', mensagem: 'O corpo da requisição não é um JSON válido.' } });
   }
 
-    if (err.code === 'LIMIT_FILE_SIZE') {
+  if (err.type === 'entity.too.large') {
+    return res
+      .status(413)
+      .json({ erro: { codigo: 'CORPO_GRANDE', mensagem: 'O corpo da requisição é grande demais.' } });
+  }
+
+  if (err.code === 'LIMIT_FILE_SIZE') {
     return res
       .status(413)
       .json({ erro: { codigo: 'ARQUIVO_GRANDE', mensagem: 'A imagem deve ter no máximo 2 MB.' } });

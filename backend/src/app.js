@@ -1,6 +1,7 @@
 import { join } from 'node:path';
 import cors from 'cors';
 import express from 'express';
+import helmet from 'helmet';
 import { env } from './config/env.js';
 import { rotaNaoEncontrada, tratarErros } from './middlewares/erros.js';
 import { rotasCatalogo } from './modules/catalogo/rotas.js';
@@ -14,8 +15,27 @@ const RAIZ = join(import.meta.dirname, '..', '..');
 
 export const app = express();
 
+app.use(
+  helmet({
+    contentSecurityPolicy: {
+      directives: {
+        defaultSrc: ["'self'"],
+        scriptSrc: ["'self'"],
+        styleSrc: ["'self'", 'https://fonts.googleapis.com'],
+        fontSrc: ['https://fonts.gstatic.com'],
+        imgSrc: ["'self'", 'data:'],
+        connectSrc: ["'self'"],
+        objectSrc: ["'none'"],
+        baseUri: ["'self'"],
+        formAction: ["'self'", 'https://wa.me'],
+        frameAncestors: ["'none'"],
+        upgradeInsecureRequests: null,
+      },
+    },
+  }),
+);
 app.use(cors({ origin: env.frontendOrigin }));
-app.use(express.json());
+app.use(express.json({ limit: '100kb' }));
 
 for (const pasta of ['css', 'img', 'js', 'pages', 'uploads']) {
   app.use(`/${pasta}`, express.static(join(RAIZ, pasta)));
