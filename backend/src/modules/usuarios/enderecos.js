@@ -1,4 +1,4 @@
-import { db } from '../../config/banco.js';
+import { db, emTransacao } from '../../config/banco.js';
 import { ErroHttp } from '../../middlewares/erros.js';
 
 export const LIMITE_ENDERECOS = 10;
@@ -15,18 +15,6 @@ function enderecoPublico(linha) {
     uf: linha.uf,
     principal: linha.principal === 1,
   };
-}
-
-function emTransacao(acao) {
-  db.exec('BEGIN');
-  try {
-    const resultado = acao();
-    db.exec('COMMIT');
-    return resultado;
-  } catch (erro) {
-    db.exec('ROLLBACK');
-    throw erro;
-  }
 }
 
 const desmarcarPrincipal = (usuarioId) =>

@@ -7,7 +7,6 @@ const titulo = document.getElementById('titulo-busca');
 const aviso = document.getElementById('aviso-busca');
 
 async function buscar() {
-  // mantém o texto digitado dentro da caixa de busca do cabeçalho
   document.querySelectorAll('.search input').forEach((i) => (i.value = q));
 
   if (!q) {

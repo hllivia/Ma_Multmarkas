@@ -79,12 +79,11 @@ const novoPedido = (cliente, enderecoId, extra = {}) =>
   cliente.post('/api/pedidos', { enderecoId, formaPagamento: 'cartao', ...extra });
 
 describe('regra de frete', () => {
-  test('entrega local é grátis e as demais seguem a tabela por região', () => {
+  test('entrega local é grátis e as demais cidades pagam o frete fixo', () => {
     expect(calcularFrete(enderecoLocal)).toMatchObject({ freteCentavos: 0, gratis: true });
     expect(calcularFrete({ ...enderecoLocal, cidade: 'SALGUEIRO ' }).gratis).toBe(true);
-    expect(calcularFrete({ ...enderecoLocal, cidade: 'Recife' }).freteCentavos).toBe(1500);
-    expect(calcularFrete({ ...enderecoLocal, cidade: 'Fortaleza', uf: 'CE' }).freteCentavos).toBe(2500);
-    expect(calcularFrete(enderecoDistante).freteCentavos).toBe(3500);
+    expect(calcularFrete({ ...enderecoLocal, cidade: 'Recife' }).freteCentavos).toBe(2500);
+    expect(calcularFrete(enderecoDistante).freteCentavos).toBe(2500);
   });
 
   test('POST /api/frete/calcular usa o endereço do cliente', async () => {
@@ -92,7 +91,7 @@ describe('regra de frete', () => {
     const res = await maria.post('/api/frete/calcular', { enderecoId });
 
     expect(res.status).toBe(200);
-    expect(res.body).toMatchObject({ freteCentavos: 3500, gratis: false });
+    expect(res.body).toMatchObject({ freteCentavos: 2500, gratis: false });
   });
 
   test('não calcula frete com endereço de outro cliente', async () => {
@@ -116,8 +115,8 @@ describe('POST /api/pedidos', () => {
     expect(res.body).toMatchObject({
       status: 'aguardando_pagamento',
       subtotalCentavos: 6000 * 2 + 7990,
-      freteCentavos: 3500,
-      totalCentavos: 6000 * 2 + 7990 + 3500,
+      freteCentavos: 2500,
+      totalCentavos: 6000 * 2 + 7990 + 2500,
       formaPagamento: 'cartao',
       parcelas: 3,
       pagamento: null,

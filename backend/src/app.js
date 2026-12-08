@@ -18,27 +18,9 @@ const RAIZ = join(import.meta.dirname, '..', '..');
 
 export const app = express();
 
-app.use(
-  helmet({
-    contentSecurityPolicy: {
-      directives: {
-        defaultSrc: ["'self'"],
-        scriptSrc: ["'self'"],
-        styleSrc: ["'self'", 'https://fonts.googleapis.com'],
-        fontSrc: ['https://fonts.gstatic.com'],
-        imgSrc: ["'self'", 'data:'],
-        connectSrc: ["'self'"],
-        objectSrc: ["'none'"],
-        baseUri: ["'self'"],
-        formAction: ["'self'", 'https://wa.me'],
-        frameAncestors: ["'none'"],
-        upgradeInsecureRequests: null,
-      },
-    },
-  }),
-);
-app.use(cors({ origin: env.frontendOrigin }));
-app.use(express.json({ limit: '100kb' }));
+app.use(helmet({ contentSecurityPolicy: false }));
+app.use(cors({ origin: env.urlBase }));
+app.use(express.json());
 
 for (const pasta of ['css', 'img', 'js', 'pages', 'uploads']) {
   app.use(`/${pasta}`, express.static(join(RAIZ, pasta)));

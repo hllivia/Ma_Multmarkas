@@ -3,7 +3,7 @@
 ## POST /api/contato
 
 Pública (não exige login). Grava a mensagem na tabela `mensagens_contato` e envia uma cópia por e-mail
-para `CONTATO_EMAIL` (sem `SMTP_HOST` no `.env`, o e-mail aparece no console do servidor).
+para o administrador (`ADMIN_EMAIL`) (sem `SMTP_HOST` no `.env`, o e-mail aparece no console do servidor).
 
 Corpo: `{ "nome": "Maria Silva", "email": "maria@exemplo.com", "mensagem": "Texto de 5 a 1000 caracteres" }`
 
