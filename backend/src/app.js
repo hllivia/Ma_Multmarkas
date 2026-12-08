@@ -11,6 +11,7 @@ import { rotasAuth } from './modules/auth/rotas.js';
 import { rotasUsuarios } from './modules/usuarios/rotas.js';
 import { rotasContato } from './modules/contato/rotas.js';
 import { rotasCarrinho } from './modules/carrinho/rotas.js';
+import { rotasPedidos } from './modules/pedidos/rotas.js';
 
 const RAIZ = join(import.meta.dirname, '..', '..');
 
@@ -50,6 +51,7 @@ app.use('/api', rotasAuth);
 app.use('/api', rotasUsuarios);
 app.use('/api', rotasContato);
 app.use('/api', rotasCarrinho);
+app.use('/api', rotasPedidos);
 
 app.use('/api', rotaNaoEncontrada);
 app.use(tratarErros);

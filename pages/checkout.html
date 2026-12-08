@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Finalizar compra | MA MultMarkas</title>
+    <meta name="description" content="Finalize seu pedido na MA MultMarkas.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&display=swap">
+    <link rel="stylesheet" href="../css/base.css">
+    <link rel="stylesheet" href="../css/layout.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <link rel="stylesheet" href="../css/pages.css">
+    <link rel="stylesheet" href="../css/carrinho.css">
+    <link rel="stylesheet" href="../css/checkout.css">
+</head>
+<body>
+    <div class="promo-bar">
+        <p>Frete grátis para entregas locais</p>
+        <span aria-hidden="true"></span>
+        <p>Parcele em até 6x</p>
+    </div>
+
+    <header class="site-header">
+        <input type="checkbox" id="menu-toggle" class="menu-toggle-input" aria-label="Abrir menu">
+        <div class="site-header-bar container">
+            <label for="menu-toggle" class="menu-toggle">
+                <img src="../img/menu.png" alt="">
+                <span>Menu</span>
+            </label>
+
+            <a href="../index.html" class="logo" aria-label="MA MultMarkas - início">
+                <span class="logo-ma">MA</span>
+                <span class="logo-name">MULTMARKAS</span>
+            </a>
+
+            <div class="header-actions">
+                <form class="search" role="search" action="/pages/busca.html" method="get">
+                    <input type="search" name="q" placeholder="Buscar produtos" aria-label="Buscar produtos">
+                </form>
+                <a class="icon-btn" href="../pages/login.html">
+                    <img src="../img/usuario_login.png" alt="">
+                    <span>Entrar</span>
+                </a>
+                <a class="icon-btn" href="../pages/carrinho.html" aria-label="Carrinho">
+                    <img src="../img/carrinho_compras.png" alt="">
+                    <span>Carrinho</span>
+                </a>
+            </div>
+        </div>
+
+        <nav class="main-nav" aria-label="Navegação principal">
+            <ul class="container">
+                <li><a href="../index.html">Início</a></li>
+                <li><a href="../pages/masculino.html">Masculino</a></li>
+                <li><a href="../pages/feminino.html">Feminino</a></li>
+                <li><a href="../pages/acessorios.html">Acessórios</a></li>
+                <li><a href="../pages/esportes.html">Esportes</a></li>
+                <li><a href="../pages/ofertas.html">Ofertas</a></li>
+                <li><a href="../pages/sobre.html">Sobre</a></li>
+                <li><a href="../pages/contato.html">Contato</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="page-banner">
+            <div class="container">
+                <ol class="breadcrumb">
+                    <li><a href="../index.html">Início</a></li>
+                    <li><a href="carrinho.html">Carrinho</a></li>
+                    <li aria-current="page">Finalizar compra</li>
+                </ol>
+                <h1>Finalizar compra</h1>
+                <p>Escolha o endereço e a forma de pagamento. O pagamento é simulado e nenhuma cobrança é feita.</p>
+            </div>
+        </section>
+
+        <p class="container form-status" id="status-checkout" role="alert"></p>
+
+        <section class="section container" id="checkout-vazio" hidden>
+            <p>Seu carrinho está vazio. <a href="carrinho.html">Voltar ao carrinho</a>.</p>
+        </section>
+
+        <section class="section container" id="checkout-confirmacao" hidden>
+            <div class="account-card">
+                <h2 id="confirmacao-titulo"></h2>
+                <p id="confirmacao-texto"></p>
+                <div id="confirmacao-pix" hidden>
+                    <p>Código Pix (fictício):</p>
+                    <p><strong id="codigo-pix"></strong></p>
+                    <button class="btn" type="button" id="simular-pix">Simular pagamento</button>
+                </div>
+                <div class="account-head-actions">
+                    <a class="btn" href="minha-conta.html#pedidos">Ver meus pedidos</a>
+                    <a class="btn btn-outline" href="/">Continuar comprando</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="section container" id="checkout-formulario" hidden>
+            <form class="checkout-layout" id="form-checkout" novalidate>
+                <div class="checkout-passos">
+                    <fieldset class="account-card">
+                        <legend><h2>Endereço de entrega</h2></legend>
+                        <div id="lista-enderecos" class="checkout-opcoes"></div>
+                        <p id="sem-enderecos" hidden>Você ainda não tem endereços. <a href="minha-conta.html#enderecos">Cadastre um endereço</a> e volte aqui.</p>
+                        <p class="stock-note" id="info-frete"></p>
+                    </fieldset>
+
+                    <fieldset class="account-card">
+                        <legend><h2>Pagamento</h2></legend>
+                        <div class="checkout-opcoes">
+                            <label><input type="radio" name="formaPagamento" value="cartao" checked> Cartão (até 6x)</label>
+                            <label><input type="radio" name="formaPagamento" value="pix"> Pix</label>
+                        </div>
+                        <div id="campos-cartao" class="checkout-cartao">
+                            <div class="field">
+                                <label class="field-label" for="titular">Nome impresso no cartão</label>
+                                <input type="text" id="titular" name="titular" autocomplete="off" maxlength="60">
+                                <p class="field-error" data-erro-de="titular"></p>
+                            </div>
+                            <div class="field">
+                                <label class="field-label" for="ultimos4">Últimos 4 dígitos do cartão</label>
+                                <input type="text" id="ultimos4" name="ultimos4" inputmode="numeric" maxlength="4" autocomplete="off">
+                                <p class="field-hint">Projeto acadêmico: não informe dados reais. Final 0000 simula pagamento recusado.</p>
+                                <p class="field-error" data-erro-de="ultimos4"></p>
+                            </div>
+                            <div class="field">
+                                <label class="field-label" for="parcelas">Parcelas</label>
+                                <select id="parcelas" name="parcelas"></select>
+                            </div>
+                        </div>
+                    </fieldset>
+                </div>
+
+                <aside class="resumo-carrinho">
+                    <h2>Resumo do pedido</h2>
+                    <ul id="resumo-itens" class="checkout-itens"></ul>
+                    <div class="resumo-linha"><span>Subtotal</span><strong id="resumo-subtotal">R$ 0,00</strong></div>
+                    <div class="resumo-linha"><span>Frete</span><strong id="resumo-frete">-</strong></div>
+                    <div class="resumo-linha"><span>Total</span><strong id="resumo-total">R$ 0,00</strong></div>
+                    <button class="btn" type="submit" id="finalizar-pedido">Finalizar pedido</button>
+                    <a class="btn btn-outline" href="carrinho.html">Voltar ao carrinho</a>
+                </aside>
+            </form>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="site-footer-grid container">
+            <section>
+                <h2>Institucional</h2>
+                <ul>
+                    <li><a href="../pages/sobre.html">Quem somos</a></li>
+                    <li><a href="../pages/sobre.html#trocas">Trocas e devoluções</a></li>
+                    <li><a href="../pages/sobre.html#privacidade">Política de privacidade</a></li>
+                </ul>
+            </section>
+            <section>
+                <h2>Atendimento</h2>
+                <address>
+                    <p>WhatsApp: (87) 98172-0047</p>
+                    <p>Rua Deolinda Silveste, 70A</p>
+                    <p>Atendimento: 8h às 12h e 14h às 18h</p>
+                </address>
+            </section>
+            <section>
+                <h2>Formas de pagamento</h2>
+                <ul class="payment-methods">
+                    <li>Visa</li>
+                    <li>Mastercard</li>
+                    <li>Elo</li>
+                    <li>Pix</li>
+                </ul>
+            </section>
+        </div>
+        <p class="site-footer-copy">© 2026 MA MultMarkas Store. Todos os direitos reservados.</p>
+    </footer>
+<script type="module" src="/js/loja.js"></script>
+<script type="module" src="/js/checkout.js"></script>
+
+</body>
+</html>
