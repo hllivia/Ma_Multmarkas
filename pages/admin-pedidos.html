@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex">
+    <title>Pedidos | Administração MA MultMarkas</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&display=swap">
+    <link rel="stylesheet" href="../css/base.css">
+    <link rel="stylesheet" href="../css/layout.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <link rel="stylesheet" href="../css/admin.css">
+</head>
+<body>
+    <header class="admin-header container">
+        <h1>Administração de pedidos</h1>
+        <div class="admin-header-actions">
+            <span id="admin-usuario"></span>
+            <a href="admin.html">Catálogo</a>
+            <a href="../index.html">Ver a loja</a>
+            <button class="btn" type="button" id="botao-sair">Sair</button>
+        </div>
+    </header>
+
+    <main class="container admin-main">
+        <p id="mensagem" class="admin-message" role="status"></p>
+
+        <section aria-labelledby="titulo-lista">
+            <h2 id="titulo-lista">Pedidos</h2>
+            <label class="admin-filter">Status
+                <select id="filtro-status">
+                    <option value="">Todos</option>
+                    <option value="aguardando_pagamento">Aguardando pagamento</option>
+                    <option value="pago">Pago</option>
+                    <option value="enviado">Enviado</option>
+                    <option value="entregue">Entregue</option>
+                    <option value="cancelado">Cancelado</option>
+                </select>
+            </label>
+            <div class="admin-table-wrap">
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th>Pedido</th>
+                            <th>Cliente</th>
+                            <th>Itens</th>
+                            <th>Total</th>
+                            <th>Pagamento</th>
+                            <th>Status</th>
+                            <th>Alterar para</th>
+                        </tr>
+                    </thead>
+                    <tbody id="lista-pedidos"></tbody>
+                </table>
+            </div>
+            <button class="btn btn-outline" type="button" id="mais-pedidos" hidden>Ver mais pedidos</button>
+        </section>
+    </main>
+
+    <script type="module" src="/js/admin-pedidos.js"></script>
+</body>
+</html>
