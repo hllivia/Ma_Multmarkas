@@ -1,4 +1,5 @@
 import { api } from './api.js';
+import './header.js';
 
 function criarP(texto) {
   const p = document.createElement('p');

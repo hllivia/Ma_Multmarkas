@@ -6,6 +6,7 @@ import { rotaNaoEncontrada, tratarErros } from './middlewares/erros.js';
 import { rotasCatalogo } from './modules/catalogo/rotas.js';
 import { rotasConfig } from './modules/config/rotas.js';
 import { rotasAdminCatalogo } from './modules/catalogo/admin.rotas.js';
+import { rotasAuth } from './modules/auth/rotas.js';
 
 
 const RAIZ = join(import.meta.dirname, '..', '..');
@@ -23,6 +24,7 @@ app.get('/', (req, res) => res.sendFile(join(RAIZ, 'index.html')));
 app.use('/api', rotasCatalogo);
 app.use('/api', rotasConfig);
 app.use('/api', rotasAdminCatalogo);
+app.use('/api', rotasAuth);
 
 app.use('/api', rotaNaoEncontrada);
 app.use(tratarErros);

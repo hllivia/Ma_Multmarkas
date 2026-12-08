@@ -67,7 +67,7 @@
             <div class="auth-card">
                 <h1>Entrar</h1>
                 <p>Acesse sua conta para acompanhar pedidos e comprar mais rápido.</p>
-                <form action="#" method="post">
+                <form id="form-login" method="post" novalidate>
                     <div class="field">
                         <label class="field-label" for="email">E-mail</label>
                         <input type="email" id="email" name="email" autocomplete="email" placeholder="voce@email.com" required>
@@ -80,9 +80,10 @@
                         <label><input type="checkbox" name="lembrar"> Lembrar de mim</label>
                         <a href="contato.html">Esqueci minha senha</a>
                     </div>
+                    <p class="form-status" id="status-login" role="alert"></p>
                     <button class="btn btn-block" type="submit">Entrar</button>
                 </form>
-                <p class="auth-footer">Ainda não tem conta? <a href="contato.html">Fale com a gente</a></p>
+                <p class="auth-footer">Ainda não tem conta? <a id="link-cadastro" href="cadastro.html">Criar conta</a></p>
             </div>
         </section>
     </main>
@@ -118,6 +119,7 @@
         <p class="site-footer-copy">© 2026 MA MultMarkas Store. Todos os direitos reservados.</p>
     </footer>
 <script type="module" src="/js/loja.js"></script>
+<script type="module" src="/js/login.js"></script>
 
 </body>
 </html>

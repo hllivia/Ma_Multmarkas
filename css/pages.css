@@ -200,3 +200,28 @@
     font-size: var(--text-sm);
     color: var(--gold-dark);
 }
+
+.auth-card .form-status:empty { display: none; }
+.form-status.is-error { color: var(--danger); }
+
+.field-hint {
+    font-size: var(--text-sm);
+    color: var(--muted);
+}
+
+.field-error {
+    font-size: var(--text-sm);
+    color: var(--danger);
+}
+
+.field-error:empty { display: none; }
+.field input[aria-invalid="true"] { border-color: var(--danger); }
+
+.account-data {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 8px 16px;
+}
+
+.account-data dt { color: var(--muted); }
+.account-data dd { font-weight: 500; overflow-wrap: anywhere; }

@@ -26,6 +26,10 @@ export function buscarUsuarioPorEmail(email) {
   return db.prepare('SELECT * FROM usuarios WHERE email = ?').get(normalizarEmail(email));
 }
 
+export function buscarUsuarioPorCpf(cpf) {
+  return db.prepare('SELECT * FROM usuarios WHERE cpf = ?').get(cpf);
+}
+
 export async function gerarHashSenha(senha) {
   return bcrypt.hash(senha, CUSTO_BCRYPT);
 }

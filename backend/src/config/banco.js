@@ -1,7 +1,9 @@
 import { join } from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
 
-export const db = new DatabaseSync(join(import.meta.dirname, '..', '..', 'loja.db'));
+export const db = new DatabaseSync(
+  process.env.DB_ARQUIVO ?? join(import.meta.dirname, '..', '..', 'loja.db'),
+);
 
 db.exec('PRAGMA foreign_keys = ON');
 
