@@ -1,6 +1,7 @@
 import { api } from './api.js';
 import { irParaLogin, sair } from './auth.js';
 import { enviando, marcarCampos, mostrarStatus } from './formulario.js';
+import { criarCartaoPedido } from './pedidos.js';
 import { atualizarSessao, lerSessao, sessaoLembrada } from './sessao.js';
 import {
   UFS,
@@ -31,6 +32,11 @@ const formEndereco = document.getElementById('form-endereco');
 const tituloFormEndereco = document.getElementById('titulo-form-endereco');
 const statusEndereco = document.getElementById('status-endereco');
 const botaoNovoEndereco = document.getElementById('botao-novo-endereco');
+
+const listaPedidos = document.getElementById('lista-pedidos');
+const statusPedidos = document.getElementById('status-pedidos');
+const botaoMaisPedidos = document.getElementById('mais-pedidos');
+const PEDIDOS_POR_PAGINA = 5;
 
 let enderecos = [];
 let enderecoEmEdicao = null;
@@ -236,6 +242,7 @@ formEndereco.addEventListener('submit', async (evento) => {
     );
     fecharFormEndereco();
     await carregarEnderecos();
+    await carregarPedidos().catch((erro) => mostrarStatus(statusPedidos, erro.message));
   } catch (erro) {
     tratarErro(erro, formEndereco, statusEndereco);
   }
@@ -281,6 +288,49 @@ formEndereco.elements.uf.replaceChildren(
 botaoSair.addEventListener('click', () => {
   botaoSair.disabled = true;
   sair();
+});
+
+let paginaPedidos = 0;
+
+function criarAcoesPedido(pedido) {
+  if (pedido.status !== 'aguardando_pagamento' || pedido.formaPagamento !== 'pix') return [];
+
+  const botao = document.createElement('button');
+  botao.type = 'button';
+  botao.className = 'btn btn-outline';
+  botao.textContent = `Simular pagamento Pix (${pedido.pagamento.codigoPix})`;
+  botao.addEventListener('click', async () => {
+    try {
+      await enviando(botao, () => api.post(`/pedidos/${pedido.id}/simular-pix`));
+      await recarregarPedidos();
+    } catch (erro) {
+      mostrarStatus(statusPedidos, erro.message);
+    }
+  });
+  return [botao];
+}
+
+async function carregarPedidos() {
+  paginaPedidos += 1;
+  const { itens, total } = await api.get(`/pedidos?page=${paginaPedidos}&limit=${PEDIDOS_POR_PAGINA}`);
+
+  if (paginaPedidos === 1 && itens.length === 0) {
+    mostrarStatus(statusPedidos, 'Você ainda não fez nenhum pedido.', 'info');
+  }
+
+  listaPedidos.append(...itens.map((pedido) => criarCartaoPedido(pedido, criarAcoesPedido(pedido))));
+  botaoMaisPedidos.hidden = paginaPedidos * PEDIDOS_POR_PAGINA >= total;
+}
+
+async function recarregarPedidos() {
+  paginaPedidos = 0;
+  listaPedidos.replaceChildren();
+  mostrarStatus(statusPedidos, '');
+  await carregarPedidos();
+}
+
+botaoMaisPedidos.addEventListener('click', () => {
+  carregarPedidos().catch((erro) => mostrarStatus(statusPedidos, erro.message));
 });
 
 async function carregar() {

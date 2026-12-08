@@ -294,3 +294,55 @@ describe('POST /api/pedidos/:id/simular-pix', () => {
     expect((await maria.post(`/api/pedidos/${pix.id}/simular-pix`)).status).toBe(404);
   });
 });
+
+describe('GET /api/pedidos e /api/pedidos/:id (acompanhamento)', () => {
+  async function criarPedidoPago(cliente, ultimos4 = '4242') {
+    const enderecoId = await prepararCompra(cliente);
+    const pedido = (await novoPedido(cliente, enderecoId)).body;
+    await cliente.post(`/api/pedidos/${pedido.id}/pagar`, { titular: 'Cliente Teste', ultimos4 });
+    return pedido.id;
+  }
+
+  test('lista só os pedidos do cliente, do mais novo para o mais antigo', async () => {
+    const primeiro = await criarPedidoPago(maria);
+    const segundo = await criarPedidoPago(maria);
+    await criarPedidoPago(joao);
+
+    const res = await maria.get('/api/pedidos');
+    expect(res.status).toBe(200);
+    expect(res.body.total).toBe(2);
+    expect(res.body.page).toBe(1);
+    expect(res.body.itens.map((p) => p.id)).toEqual([segundo, primeiro]);
+    expect(res.body.itens[0]).toMatchObject({ status: 'pago', formaPagamento: 'cartao' });
+  });
+
+  test('pagina a lista', async () => {
+    await criarPedidoPago(maria);
+    await criarPedidoPago(maria);
+
+    const res = await maria.get('/api/pedidos?page=2&limit=1');
+    expect(res.body.itens).toHaveLength(1);
+    expect(res.body.total).toBe(2);
+    expect((await maria.get('/api/pedidos?limit=abc')).status).toBe(400);
+  });
+
+  test('devolve o detalhe com itens, endereço e pagamento', async () => {
+    const id = await criarPedidoPago(maria);
+    const res = await maria.get(`/api/pedidos/${id}`);
+
+    expect(res.status).toBe(200);
+    expect(res.body.itens).toHaveLength(2);
+    expect(res.body.endereco.cidade).toBe('Salgueiro');
+    expect(res.body.pagamento).toMatchObject({ status: 'aprovado', ultimos4: '4242' });
+  });
+
+  test('não mostra pedido de outro cliente e exige login', async () => {
+    const id = await criarPedidoPago(maria);
+
+    expect((await joao.get(`/api/pedidos/${id}`)).status).toBe(404);
+    expect((await joao.get('/api/pedidos')).body.total).toBe(0);
+    expect((await request(app).get('/api/pedidos')).status).toBe(401);
+    expect((await maria.get('/api/pedidos/abc')).status).toBe(400);
+    expect((await maria.get('/api/pedidos/9999')).status).toBe(404);
+  });
+});
