@@ -43,7 +43,8 @@ function renovarUmaVez() {
 
 async function requisitar(caminho, opcoes = {}, podeRenovar = true) {
   const token = lerSessao()?.tokenAcesso;
-  const headers = { 'Content-Type': 'application/json', ...opcoes.headers };
+  const headers = { ...opcoes.headers };
+  if (typeof opcoes.body === 'string') headers['Content-Type'] = 'application/json';
   if (token) headers.Authorization = `Bearer ${token}`;
 
   let resposta;
@@ -82,4 +83,5 @@ export const api = {
   put: (caminho, corpo) => requisitar(caminho, { method: 'PUT', body: JSON.stringify(corpo) }),
   patch: (caminho, corpo) => requisitar(caminho, { method: 'PATCH', body: JSON.stringify(corpo) }),
   delete: (caminho) => requisitar(caminho, { method: 'DELETE' }),
+  enviarArquivo: (caminho, formulario) => requisitar(caminho, { method: 'POST', body: formulario }),
 };

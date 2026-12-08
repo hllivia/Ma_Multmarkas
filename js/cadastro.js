@@ -1,6 +1,7 @@
 import { api } from './api.js';
+import { concluirEntrada } from './auth.js';
 import { destinoAposLogin, enviando, marcarCampos, mostrarStatus } from './formulario.js';
-import { salvarSessao, usuarioLogado } from './sessao.js';
+import { usuarioLogado } from './sessao.js';
 
 const formulario = document.getElementById('form-cadastro');
 const status = document.getElementById('status-cadastro');
@@ -57,9 +58,7 @@ formulario.addEventListener('submit', async (evento) => {
   }
 
   try {
-    const sessao = await enviando(botao, () => api.post('/auth/cadastro', dados));
-    salvarSessao(sessao);
-    location.assign(destinoAposLogin());
+    await enviando(botao, async () => concluirEntrada(await api.post('/auth/cadastro', dados)));
   } catch (erro) {
     const camposDoErro = erro.campos ?? {
       EMAIL_EM_USO: { email: erro.message },

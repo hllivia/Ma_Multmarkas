@@ -117,10 +117,27 @@ window.addEventListener('sessao:alterada', (evento) => atualizarContador(evento.
 - `js/header.js` (carregado pelo `js/loja.js` em todas as páginas) troca "Entrar" por
   "Olá, Nome" com link para `pages/minha-conta.html`.
 - Para mandar o visitante ao login e trazê-lo de volta:
-  `/pages/login.html?voltar=/pages/checkout.html`.
+  `/pages/login.html?voltar=/pages/checkout.html`, ou `irParaLogin()` do `js/auth.js`.
+- `js/auth.js`: `irParaLogin()`, `sair(destino)` e `concluirEntrada(sessao, lembrar)`.
+- `api.enviarArquivo(caminho, formData)` envia arquivos (upload) com o token.
 
-## Mesclagem do carrinho (combinar com Dev 3)
+## Painel administrativo
 
-Proposta: logo depois de um login bem-sucedido, o front de login chama
-`POST /api/carrinho/mesclar` com o carrinho do `localStorage` e depois limpa o
-carrinho de visitante.
+As rotas `/api/admin/*` usam `autenticar` e `exigirAdmin`; o token provisório
+(`x-admin-token` / `ADMIN_TOKEN_DEV`) foi removido. Para entrar no painel, faça login
+com o administrador do `.env` (`ADMIN_EMAIL` / `ADMIN_SENHA`) em `pages/login.html`
+e acesse `pages/admin.html` (também há um link em Minha conta). Novas rotas de admin
+(ex.: pedidos, Dev 3) só precisam de `router.use('/admin', autenticar, exigirAdmin)`.
+
+## Mesclagem do carrinho (pronto do lado do login)
+
+Depois de entrar (login ou cadastro), `concluirEntrada` chama o carrinho do Dev 3:
+
+1. `obterCarrinho()` de `js/carrinho-service.js` lê o carrinho de visitante;
+2. `prepararItensMesclagem()` de `js/carrinho-api.js` converte os itens em `variacaoId`;
+3. `mesclarCarrinhoServidor(token, itens)` chama `POST /api/carrinho/mesclar`;
+4. `limparCarrinho()` apaga o carrinho de visitante.
+
+Enquanto esses arquivos não estiverem na `main`, o passo é ignorado. Se a mesclagem
+falhar, o login continua e o carrinho de visitante é mantido. **Dev 3:** mantenha esses
+nomes de arquivos e funções, ou avise para ajustarmos o `js/auth.js`.

@@ -16,16 +16,14 @@
 <body>
     <header class="admin-header container">
         <h1>Administração do catálogo</h1>
-        <a href="../index.html">Ver a loja</a>
+        <div class="admin-header-actions">
+            <span id="admin-usuario"></span>
+            <a href="../index.html">Ver a loja</a>
+            <button class="btn" type="button" id="botao-sair">Sair</button>
+        </div>
     </header>
 
     <main class="container admin-main">
-        <form id="form-token" class="admin-token">
-            <label for="token">Token de administrador (provisório)</label>
-            <input type="password" id="token" autocomplete="off">
-            <button class="btn" type="submit">Entrar</button>
-        </form>
-
         <p id="mensagem" class="admin-message" role="status"></p>
 
         <section aria-labelledby="titulo-lista">

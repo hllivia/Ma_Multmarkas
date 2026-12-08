@@ -1,17 +1,16 @@
-import { api, ErroApi } from './api.js';
+import { api } from './api.js';
+import { irParaLogin, sair } from './auth.js';
 import { escapar } from './components/productCard.js';
-
-const CHAVE_TOKEN = 'ma_admin_token_dev';
+import { usuarioLogado } from './sessao.js';
 
 const corpoTabela = document.getElementById('lista-produtos');
 const mensagem = document.getElementById('mensagem');
-const campoToken = document.getElementById('token');
+const botaoSair = document.getElementById('botao-sair');
+const rotuloUsuario = document.getElementById('admin-usuario');
 const formNovo = document.getElementById('form-novo');
 const selectCategoria = document.getElementById('novo-categoria');
 
 let produtos = [];
-
-const lerToken = () => sessionStorage.getItem(CHAVE_TOKEN) ?? '';
 
 function avisar(texto, ehErro = false) {
   mensagem.textContent = texto;
@@ -32,25 +31,7 @@ function emCentavos(texto, campo) {
   return Math.round(valor * 100);
 }
 
-async function admin(metodo, caminho, corpo) {
-  const resposta = await fetch(`/api/admin${caminho}`, {
-    method: metodo,
-    headers: { 'Content-Type': 'application/json', 'x-admin-token': lerToken() },
-    body: corpo === undefined ? undefined : JSON.stringify(corpo),
-  });
-
-  if (resposta.status === 204) return null;
-
-  const dados = await resposta.json().catch(() => null);
-  if (!resposta.ok) {
-    throw new ErroApi(
-      resposta.status,
-      dados?.erro?.codigo ?? 'ERRO_DESCONHECIDO',
-      dados?.erro?.mensagem ?? 'Erro inesperado.',
-    );
-  }
-  return dados;
-}
+const admin = (metodo, caminho, corpo) => api[metodo.toLowerCase()](`/admin${caminho}`, corpo);
 
 async function enviarImagem(arquivo) {
   if (!(arquivo instanceof File) || arquivo.size === 0) {
@@ -60,17 +41,8 @@ async function enviarImagem(arquivo) {
   const formulario = new FormData();
   formulario.append('imagem', arquivo);
 
-  const resposta = await fetch('/api/admin/uploads', {
-    method: 'POST',
-    headers: { 'x-admin-token': lerToken() },
-    body: formulario,
-  });
-
-  const dados = await resposta.json().catch(() => null);
-  if (!resposta.ok) {
-    throw new Error(dados?.erro?.mensagem ?? 'Falha no envio da imagem.');
-  }
-  return dados.url;
+  const { url } = await api.enviarArquivo('/admin/uploads', formulario);
+  return url;
 }
 
 function linhaDoProduto(p) {
@@ -157,16 +129,23 @@ async function salvarLinha(linha, botao) {
 }
 
 async function iniciar() {
+  const usuario = usuarioLogado();
+  if (!usuario) return irParaLogin();
+  rotuloUsuario.textContent = usuario.nome;
+
+  if (usuario.perfil !== 'admin') {
+    avisar('Sua conta não tem acesso ao painel administrativo.', true);
+    return;
+  }
+
   try {
     await carregarCategorias();
     await carregar();
     avisar(`${produtos.length} produtos carregados.`);
   } catch (erro) {
+    if (erro.status === 401) return irParaLogin();
     corpoTabela.replaceChildren();
-    avisar(
-      erro.status === 401 ? 'Token inválido. Informe o token de administrador.' : erro.message,
-      true,
-    );
+    avisar(erro.message, true);
   }
 }
 
@@ -175,10 +154,9 @@ corpoTabela.addEventListener('click', (evento) => {
   if (botao) salvarLinha(botao.closest('tr'), botao);
 });
 
-document.getElementById('form-token').addEventListener('submit', (evento) => {
-  evento.preventDefault();
-  sessionStorage.setItem(CHAVE_TOKEN, campoToken.value.trim());
-  iniciar();
+botaoSair.addEventListener('click', () => {
+  botaoSair.disabled = true;
+  sair('/pages/login.html');
 });
 
 formNovo.addEventListener('submit', async (evento) => {
@@ -211,5 +189,4 @@ formNovo.addEventListener('submit', async (evento) => {
   }
 });
 
-campoToken.value = lerToken();
-if (lerToken() !== '') iniciar();
+iniciar();

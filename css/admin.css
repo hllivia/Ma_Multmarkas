@@ -12,20 +12,17 @@
     padding-bottom: 48px;
 }
 
-.admin-token {
+.admin-header-actions {
     display: flex;
     flex-wrap: wrap;
-    align-items: end;
-    gap: 12px;
+    align-items: center;
+    gap: 16px;
 }
 
-.admin-token label {
-    flex-basis: 100%;
+#admin-usuario {
     font-size: var(--text-sm);
     color: var(--muted);
 }
-
-.admin-token input { min-width: 260px; }
 
 .admin-message {
     min-height: 1.5em;
@@ -89,7 +86,6 @@
 .admin-form input,
 .admin-form select,
 .admin-form textarea,
-.admin-token input,
 .admin-table input {
     padding: 8px 10px;
     border: 1px solid var(--line);

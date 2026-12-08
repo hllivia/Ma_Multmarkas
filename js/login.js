@@ -1,6 +1,7 @@
 import { api } from './api.js';
+import { concluirEntrada } from './auth.js';
 import { destinoAposLogin, enviando, mostrarStatus } from './formulario.js';
-import { salvarSessao, usuarioLogado } from './sessao.js';
+import { usuarioLogado } from './sessao.js';
 
 const formulario = document.getElementById('form-login');
 const status = document.getElementById('status-login');
@@ -23,9 +24,7 @@ formulario.addEventListener('submit', async (evento) => {
   };
 
   try {
-    const sessao = await enviando(botao, () => api.post('/auth/login', credenciais));
-    salvarSessao(sessao, lembrar);
-    location.assign(destinoAposLogin());
+    await enviando(botao, async () => concluirEntrada(await api.post('/auth/login', credenciais), lembrar));
   } catch (erro) {
     mostrarStatus(status, erro.message);
     formulario.elements.senha.value = '';

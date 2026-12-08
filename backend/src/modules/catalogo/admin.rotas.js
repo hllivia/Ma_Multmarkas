@@ -3,7 +3,7 @@ import { mkdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { Router } from 'express';
 import multer from 'multer';
-import { protegerAdmin } from '../../middlewares/admin.js';
+import { autenticar, exigirAdmin } from '../../middlewares/auth.js';
 import { ErroHttp } from '../../middlewares/erros.js';
 import {
   adicionarImagem,
@@ -40,7 +40,7 @@ const idDaRota = (req) => inteiroPositivo(req.params.id, 'id');
 
 export const rotasAdminCatalogo = Router();
 
-rotasAdminCatalogo.use('/admin', protegerAdmin);
+rotasAdminCatalogo.use('/admin', autenticar, exigirAdmin);
 
 // Produtos
 rotasAdminCatalogo.get('/admin/produtos', (req, res) => {

@@ -9,8 +9,10 @@ const { db } = await import('../backend/src/config/banco.js');
 const { criarTabelasUsuarios } = await import('../backend/src/modules/usuarios/schema.js');
 const { criarUsuario } = await import('../backend/src/modules/usuarios/repositorio.js');
 const { cpfValido } = await import('../backend/src/modules/auth/validacao.js');
+const { inicializarCatalogo } = await import('../backend/src/modules/catalogo/seed.js');
 
 criarTabelasUsuarios();
+inicializarCatalogo();
 
 const cadastroValido = () => ({
   nome: 'Maria Silva',
@@ -215,5 +217,24 @@ describe('admin', () => {
 
     expect(res.status).toBe(200);
     expect(res.body.usuario.perfil).toBe('admin');
+  });
+
+  test('rotas /api/admin exigem login de administrador', async () => {
+    await criarUsuario({ nome: 'Admin', email: 'admin@loja.com', senha: 'senhaAdmin1', perfil: 'admin' });
+    await cadastrar();
+    const tokenAdmin = (await logar({ email: 'admin@loja.com', senha: 'senhaAdmin1' })).body.tokenAcesso;
+    const tokenCliente = (await logar({ email: 'maria@exemplo.com', senha: 'senhaSegura1' })).body.tokenAcesso;
+    const listar = (token) => {
+      const req = request(app).get('/api/admin/produtos');
+      return token ? req.set('Authorization', `Bearer ${token}`) : req;
+    };
+
+    expect((await listar()).status).toBe(401);
+    expect((await request(app).get('/api/admin/produtos').set('x-admin-token', 'qualquer')).status).toBe(401);
+    expect((await listar(tokenCliente)).status).toBe(403);
+
+    const comoAdmin = await listar(tokenAdmin);
+    expect(comoAdmin.status).toBe(200);
+    expect(comoAdmin.body.total).toBe(18);
   });
 });
