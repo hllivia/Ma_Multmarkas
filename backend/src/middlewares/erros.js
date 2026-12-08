@@ -12,8 +12,8 @@ export function rotaNaoEncontrada(req, res, next) {
 
 export function tratarErros(err, req, res, next) {
   if (err instanceof ErroHttp) {
-    const { codigo, message: mensagem, campos } = err;
-    return res.status(err.status).json({ erro: { codigo, mensagem, ...(campos && { campos }) } });
+    const { codigo, message: mensagem, campos, pedido } = err;
+    return res.status(err.status).json({ erro: { codigo, mensagem, ...(campos && { campos }), ...(pedido && { pedido }) } });
   }
 
   if (err.type === 'entity.parse.failed') {

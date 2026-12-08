@@ -1,0 +1,63 @@
+.checkout-layout {
+    display: flex;
+    align-items: flex-start;
+    gap: 30px;
+}
+
+.checkout-passos {
+    display: grid;
+    flex: 1;
+    gap: 24px;
+    min-width: 0;
+}
+
+.checkout-passos fieldset {
+    min-width: 0;
+    margin: 0;
+}
+
+.checkout-opcoes {
+    display: grid;
+    gap: 10px;
+}
+
+.checkout-opcoes label {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 12px 14px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    cursor: pointer;
+}
+
+.checkout-cartao {
+    display: grid;
+    gap: 16px;
+}
+
+.checkout-cartao[hidden] {
+    display: none;
+}
+
+.checkout-itens {
+    display: grid;
+    gap: 8px;
+    margin: 0 0 12px;
+    padding: 0;
+    list-style: none;
+    font-size: var(--text-sm);
+}
+
+.checkout-itens li {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+@media (max-width: 800px) {
+    .checkout-layout {
+        flex-direction: column;
+        align-items: stretch;
+    }
+}
