@@ -1,4 +1,7 @@
 import { api } from './api.js';
+import { adicionarItemServidor } from './carrinho-api.js';
+import { adicionarAoCarrinho } from './carrinho-service.js';
+import { lerSessao } from './sessao.js';
 import { escapar, moeda } from './components/productCard.js';
 
 const LIMITE_POR_COMPRA = 10;
@@ -126,21 +129,18 @@ function ativarFormulario(produto) {
 
   form.addEventListener('change', atualizarEstoque);
 
-    form.addEventListener('submit', async (evento) => {
+  form.addEventListener('submit', async (evento) => {
     evento.preventDefault();
     const variacao = variacaoEscolhida();
     const unidades = Number(quantidade.value);
 
-    let carrinho;
     try {
-      carrinho = await import('/js/carrinho-service.js');
-    } catch {
-      status.textContent = 'O carrinho está indisponível no momento.';
-      return;
-    }
-
-    try {
-      carrinho.adicionarAoCarrinho(produto.id, variacao.tamanho, unidades);
+      if (lerSessao()) {
+        const carrinho = await adicionarItemServidor(variacao.id, unidades);
+        window.dispatchEvent(new CustomEvent('carrinhoAtualizado', { detail: carrinho }));
+      } else {
+        adicionarAoCarrinho(produto.id, variacao.tamanho, unidades);
+      }
     } catch (erro) {
       status.textContent = erro.message;
       return;

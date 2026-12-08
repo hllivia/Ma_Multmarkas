@@ -12,6 +12,7 @@
     <link rel="stylesheet" href="../css/layout.css">
     <link rel="stylesheet" href="../css/components.css">
     <link rel="stylesheet" href="../css/pages.css">
+    <link rel="stylesheet" href="../css/carrinho.css">
 </head>
 <body>
     <div class="promo-bar">
@@ -74,13 +75,38 @@
             </div>
         </section>
 
-        <section class="container cart-empty" aria-label="Itens do carrinho">
+        <p class="container" id="aviso-carrinho" role="status"></p>
+
+        <section class="container cart-empty" id="carrinho-vazio" hidden>
             <img src="../img/carrinho_compras.png" alt="">
             <h2>Seu carrinho está vazio</h2>
             <p>Escolha seus produtos favoritos e eles aparecerão aqui.</p>
             <div class="cart-empty-actions">
                 <a class="btn" href="feminino.html">Moda feminina</a>
                 <a class="btn btn-outline" href="masculino.html">Moda masculina</a>
+            </div>
+        </section>
+
+        <section class="section container" id="carrinho-cheio" hidden>
+            <div class="section-header">
+                <h2>Meus produtos</h2>
+            </div>
+            <div class="carrinho-layout">
+                <ul id="lista-carrinho"></ul>
+                <aside class="resumo-carrinho">
+                    <h2>Resumo do pedido</h2>
+                    <div class="resumo-linha">
+                        <span>Quantidade de itens</span>
+                        <span id="quantidade-total">0</span>
+                    </div>
+                    <div class="resumo-linha">
+                        <span>Subtotal</span>
+                        <strong id="subtotal">R$ 0,00</strong>
+                    </div>
+                    <p class="aviso-frete">O frete será calculado na finalização da compra.</p>
+                    <a class="btn" id="finalizar-compra" href="checkout.html">Finalizar compra</a>
+                    <a class="btn btn-outline" href="/">Continuar comprando</a>
+                </aside>
             </div>
         </section>
     </main>
@@ -116,6 +142,7 @@
         <p class="site-footer-copy">© 2026 MA MultMarkas Store. Todos os direitos reservados.</p>
     </footer>
 <script type="module" src="/js/loja.js"></script>
+<script type="module" src="/js/carrinho.js"></script>
 
 </body>
 </html>
