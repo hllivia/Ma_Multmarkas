@@ -72,6 +72,60 @@ export function listarPedidosDoUsuario(usuarioId, { page = 1, limit = 10 } = {})
   return { itens: linhas.map(montarPedido), total, page };
 }
 
+const TRANSICOES = {
+  aguardando_pagamento: ['cancelado'],
+  pago: ['enviado', 'cancelado'],
+  enviado: ['entregue', 'cancelado'],
+  entregue: [],
+  cancelado: [],
+};
+
+function comCliente(pedido) {
+  const { id, nome, email } = db.prepare('SELECT id, nome, email FROM usuarios WHERE id = ?').get(pedido.usuarioId);
+  const { usuarioId, ...resto } = pedido;
+  return { ...resto, cliente: { id, nome, email } };
+}
+
+export function listarPedidosAdmin({ status, page = 1, limit = 20 } = {}) {
+  const filtro = status ? 'WHERE status = ?' : '';
+  const parametros = status ? [status] : [];
+
+  const { total } = db.prepare(`SELECT COUNT(*) AS total FROM pedidos ${filtro}`).get(...parametros);
+  const linhas = db
+    .prepare(`SELECT * FROM pedidos ${filtro} ORDER BY id DESC LIMIT ? OFFSET ?`)
+    .all(...parametros, limit, (page - 1) * limit);
+
+  return { itens: linhas.map((linha) => comCliente(montarPedido(linha))), total, page };
+}
+
+export function buscarPedidoAdmin(pedidoId) {
+  const linha = db.prepare('SELECT * FROM pedidos WHERE id = ?').get(pedidoId);
+  if (!linha) throw new ErroHttp(404, 'PEDIDO_NAO_ENCONTRADO', 'Pedido não encontrado.');
+  return comCliente(montarPedido(linha));
+}
+
+export function alterarStatusPedido(pedidoId, novoStatus) {
+  return emTransacao(() => {
+    const atual = buscarPedidoAdmin(pedidoId);
+
+    if (!TRANSICOES[atual.status].includes(novoStatus)) {
+      throw new ErroHttp(
+        409,
+        'TRANSICAO_INVALIDA',
+        `Não é possível mudar o pedido de "${atual.status}" para "${novoStatus}".`,
+      );
+    }
+
+    if (novoStatus === 'cancelado' && atual.status !== 'aguardando_pagamento') {
+      const devolver = db.prepare('UPDATE variacoes SET estoque = estoque + ? WHERE id = ?');
+      for (const item of atual.itens) devolver.run(item.quantidade, item.variacaoId);
+    }
+
+    db.prepare("UPDATE pedidos SET status = ?, atualizado_em = datetime('now') WHERE id = ?").run(novoStatus, pedidoId);
+    return buscarPedidoAdmin(pedidoId);
+  });
+}
+
 export function calcularFreteDoUsuario(usuarioId, enderecoId) {
   return calcularFrete(buscarEnderecoDoUsuario(usuarioId, enderecoId));
 }

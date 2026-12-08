@@ -92,3 +92,12 @@
     border-radius: var(--radius);
     font: inherit;
 }
+.admin-filter {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 12px;
+    font-size: var(--text-sm);
+}
+
+.admin-table details > summary { cursor: pointer; }

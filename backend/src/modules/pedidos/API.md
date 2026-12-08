@@ -81,3 +81,26 @@ Query: `page` (padrão 1) e `limit` (padrão 10, máximo 50). Resposta 200: `{ "
 Detalhe de um pedido do cliente logado (formato Pedido). Pedido de outro cliente responde 404 `PEDIDO_NAO_ENCONTRADO`.
 
 No front, a seção "Meus pedidos" de `pages/minha-conta.html` usa essas rotas (`js/pedidos.js` desenha os cartões).
+
+## Admin de pedidos (F11)
+
+Rotas `/api/admin/pedidos` usam `autenticar` e `exigirAdmin` (401 sem login, 403 para cliente).
+O pedido aqui traz também `cliente: { id, nome, email }`. Tela: `pages/admin-pedidos.html`.
+
+| Método e rota | Descrição |
+|---------------|-----------|
+| `GET /api/admin/pedidos?status=&page=&limit=` | todos os pedidos, do mais novo ao mais antigo (limit padrão 20, máximo 100). Resposta `{ itens, total, page }` |
+| `GET /api/admin/pedidos/:id` | detalhe |
+| `PATCH /api/admin/pedidos/:id` | corpo `{ "status": "enviado" }` |
+
+Transições permitidas:
+
+| De | Para |
+|----|------|
+| `aguardando_pagamento` | `cancelado` |
+| `pago` | `enviado`, `cancelado` |
+| `enviado` | `entregue`, `cancelado` |
+| `entregue`, `cancelado` | nenhuma |
+
+Cancelar um pedido `pago` ou `enviado` devolve as unidades ao estoque. Erros: 400 `DADOS_INVALIDOS` /
+`PARAMETRO_INVALIDO`, 404 `PEDIDO_NAO_ENCONTRADO`, 409 `TRANSICAO_INVALIDA`.
