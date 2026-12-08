@@ -9,7 +9,7 @@ Convenções gerais
 
 | Token | Formato | Duração | Onde o front guarda |
 |-------|---------|---------|---------------------|
-| `tokenAcesso` | JWT (`sub` = id do usuário, `perfil`) | 15 min (`JWT_EXPIRACAO_ACESSO`) | junto com o refresh token |
+| `tokenAcesso` | JWT (`sub` = id do usuário, `perfil`) | 15 min | junto com o refresh token |
 | `refreshToken` | texto aleatório (o banco guarda só o hash) | 1 dia, ou 30 dias com "Lembrar de mim" | `localStorage` se lembrar, senão `sessionStorage` |
 
 O `js/api.js` envia o token sozinho e, quando uma rota responde `401 TOKEN_EXPIRADO`, chama `POST /api/auth/refresh`
@@ -83,7 +83,7 @@ Corpo: `{ "email": "...", "senha": "...", "lembrar": true }`
 Resposta 200: `{ "usuario": Usuario, "tokenAcesso": "...", "refreshToken": "..." }`
 
 Erros: 400 `DADOS_INVALIDOS`, 401 `CREDENCIAIS_INVALIDAS` (o mesmo para e-mail inexistente
-e senha errada). 429 `MUITAS_TENTATIVAS` quando há tentativas falhas demais (10 em 15 minutos por conexão; `LIMITE_LOGIN_TENTATIVAS` e `LIMITE_LOGIN_JANELA_MINUTOS`). Cadastro, esqueci-senha, redefinir-senha e contato também têm limite por hora e usam o mesmo código.
+e senha errada). 429 `MUITAS_TENTATIVAS` depois de 10 tentativas com falha em 15 minutos (por conexão).
 
 ## POST /api/auth/refresh  (pronto)
 
@@ -106,8 +106,8 @@ Resposta 200, sempre a mesma exista ou não conta com o e-mail (não revela quai
 `{ "mensagem": "Se o e-mail estiver cadastrado, enviaremos um link para redefinir a senha." }`
 
 Quando a conta existe, o servidor gera um token aleatório (o banco guarda só o hash), válido por
-`REDEFINICAO_MINUTOS` (60 por padrão), e envia por e-mail o link
-`{URL_BASE}/pages/redefinir-senha.html?token=...`. Um novo pedido invalida o link anterior.
+60 minutos, e envia por e-mail o link
+`http://localhost:{PORT}/pages/redefinir-senha.html?token=...`. Um novo pedido invalida o link anterior.
 
 Sem `SMTP_HOST` no `.env`, o e-mail não sai: ele é impresso no console do servidor (modo desenvolvimento).
 Com `SMTP_HOST`, `SMTP_PORTA`, `SMTP_USUARIO` e `SMTP_SENHA` preenchidos, o envio é feito pelo Nodemailer.

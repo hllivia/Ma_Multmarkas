@@ -10,31 +10,26 @@ function segredoJwt() {
   return randomBytes(32).toString('hex');
 }
 
+const porta = Number(process.env.PORT ?? 3000);
+
 export const env = {
-  porta: Number(process.env.PORT ?? 3000),
-  frontendOrigin: process.env.FRONTEND_ORIGIN ?? 'http://localhost:3000',
+  porta,
+  urlBase: `http://localhost:${porta}`,
 
   jwtSegredo: segredoJwt(),
-  jwtExpiracaoAcesso: process.env.JWT_EXPIRACAO_ACESSO ?? '15m',
-  refreshDiasPadrao: Number(process.env.REFRESH_DIAS_PADRAO ?? 1),
-  refreshDiasLembrar: Number(process.env.REFRESH_DIAS_LEMBRAR ?? 30),
+  jwtExpiracaoAcesso: '15m',
+  refreshDiasPadrao: 1,
+  refreshDiasLembrar: 30,
+  redefinicaoMinutos: 60,
 
-  urlBase: process.env.URL_BASE ?? 'http://localhost:3000',
-  redefinicaoMinutos: Number(process.env.REDEFINICAO_MINUTOS ?? 60),
-
-  contatoEmail: process.env.CONTATO_EMAIL ?? 'loja@multmarkas.local',
+  limiteLoginTentativas: Number(process.env.LIMITE_LOGIN_TENTATIVAS ?? 10),
+  limiteLoginJanelaMinutos: 15,
 
   smtpHost: process.env.SMTP_HOST ?? '',
   smtpPorta: Number(process.env.SMTP_PORTA ?? 587),
   smtpUsuario: process.env.SMTP_USUARIO ?? '',
   smtpSenha: process.env.SMTP_SENHA ?? '',
   emailRemetente: process.env.EMAIL_REMETENTE ?? 'MA MultMarkas <nao-responda@multmarkas.local>',
-
-  limiteLoginTentativas: Number(process.env.LIMITE_LOGIN_TENTATIVAS ?? 10),
-  limiteLoginJanelaMinutos: Number(process.env.LIMITE_LOGIN_JANELA_MINUTOS ?? 15),
-  limiteCadastrosPorHora: Number(process.env.LIMITE_CADASTROS_POR_HORA ?? 20),
-  limiteRecuperacaoPorHora: Number(process.env.LIMITE_RECUPERACAO_POR_HORA ?? 10),
-  limiteContatoPorHora: Number(process.env.LIMITE_CONTATO_POR_HORA ?? 10),
 
   adminEmail: process.env.ADMIN_EMAIL ?? '',
   adminSenha: process.env.ADMIN_SENHA ?? '',

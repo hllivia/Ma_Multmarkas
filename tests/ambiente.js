@@ -1,4 +1,1 @@
 process.env.LIMITE_LOGIN_TENTATIVAS ??= '1000';
-process.env.LIMITE_CADASTROS_POR_HORA ??= '1000';
-process.env.LIMITE_RECUPERACAO_POR_HORA ??= '1000';
-process.env.LIMITE_CONTATO_POR_HORA ??= '1000';

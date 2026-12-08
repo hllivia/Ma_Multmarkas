@@ -20,9 +20,7 @@ O serviço de pagamento fica isolado em `modules/pagamentos/pagamentoFake.js`
 | Destino | Valor |
 |---------|-------|
 | Salgueiro/PE (entrega local) | grátis |
-| Outras cidades de PE | R$ 15,00 |
-| Demais estados do Nordeste | R$ 25,00 |
-| Outras regiões | R$ 35,00 |
+| Qualquer outra cidade | R$ 25,00 |
 
 ## POST /api/frete/calcular
 

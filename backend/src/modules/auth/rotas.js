@@ -2,7 +2,7 @@ import { randomUUID } from 'node:crypto';
 import { Router } from 'express';
 import { autenticar } from '../../middlewares/auth.js';
 import { ErroHttp } from '../../middlewares/erros.js';
-import { limitarCadastro, limitarLogin, limitarRecuperacao } from '../../middlewares/limites.js';
+import { limitarLogin } from '../../middlewares/limites.js';
 import {
   buscarUsuarioPorCpf,
   buscarUsuarioPorEmail,
@@ -26,7 +26,7 @@ export const rotasAuth = Router();
 
 const HASH_FALSO = await gerarHashSenha(randomUUID());
 
-rotasAuth.post('/auth/cadastro', limitarCadastro, async (req, res) => {
+rotasAuth.post('/auth/cadastro', async (req, res) => {
   const dados = validarCadastro(req.body);
 
   if (buscarUsuarioPorEmail(dados.email)) {
@@ -77,7 +77,7 @@ rotasAuth.get('/auth/me', autenticar, (req, res) => {
   res.json(usuarioPublico(buscarUsuarioPorId(req.usuario.id)));
 });
 
-rotasAuth.post('/auth/esqueci-senha', limitarRecuperacao, (req, res) => {
+rotasAuth.post('/auth/esqueci-senha', (req, res) => {
   const { email } = validarEsqueciSenha(req.body);
   const usuario = buscarUsuarioPorEmail(email);
 
@@ -90,7 +90,7 @@ rotasAuth.post('/auth/esqueci-senha', limitarRecuperacao, (req, res) => {
   res.json({ mensagem: 'Se o e-mail estiver cadastrado, enviaremos um link para redefinir a senha.' });
 });
 
-rotasAuth.post('/auth/redefinir-senha', limitarRecuperacao, async (req, res) => {
+rotasAuth.post('/auth/redefinir-senha', async (req, res) => {
   const { token, novaSenha } = validarRedefinirSenha(req.body);
   await redefinirSenha(token, novaSenha);
   res.json({ mensagem: 'Senha redefinida. Entre com a nova senha.' });

@@ -42,7 +42,6 @@ export const rotasAdminCatalogo = Router();
 
 rotasAdminCatalogo.use('/admin', autenticar, exigirAdmin);
 
-// Produtos
 rotasAdminCatalogo.get('/admin/produtos', (req, res) => {
   const itens = listarProdutosAdmin();
   res.json({ itens, total: itens.length });
@@ -61,7 +60,6 @@ rotasAdminCatalogo.delete('/admin/produtos/:id', (req, res) => {
   res.status(204).end();
 });
 
-// Variações (tamanhos e estoque)
 rotasAdminCatalogo.post('/admin/produtos/:id/variacoes', (req, res) => {
   res.status(201).json(criarVariacao(idDaRota(req), req.body));
 });
@@ -70,7 +68,6 @@ rotasAdminCatalogo.put('/admin/variacoes/:id', (req, res) => {
   res.json(atualizarEstoque(idDaRota(req), req.body));
 });
 
-// Imagens
 rotasAdminCatalogo.post('/admin/uploads', upload.single('imagem'), (req, res) => {
   if (!req.file) {
     throw new ErroHttp(400, 'ARQUIVO_AUSENTE', 'Envie o arquivo no campo "imagem".');
@@ -82,7 +79,6 @@ rotasAdminCatalogo.post('/admin/produtos/:id/imagens', (req, res) => {
   res.status(201).json(adicionarImagem(idDaRota(req), req.body));
 });
 
-// Categorias
 rotasAdminCatalogo.post('/admin/categorias', (req, res) => {
   res.status(201).json(criarCategoria(req.body));
 });
