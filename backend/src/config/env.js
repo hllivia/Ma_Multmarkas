@@ -1,5 +1,25 @@
+import { randomBytes } from 'node:crypto';
+
+function segredoJwt() {
+  if (process.env.JWT_SECRET) return process.env.JWT_SECRET;
+
+  console.warn(
+    'Aviso: JWT_SECRET não definido no .env. Usando um segredo temporário; ' +
+      'as sessões serão perdidas a cada reinício do servidor.',
+  );
+  return randomBytes(32).toString('hex');
+}
+
 export const env = {
   porta: Number(process.env.PORT ?? 3000),
   frontendOrigin: process.env.FRONTEND_ORIGIN ?? 'http://localhost:3000',
   adminTokenDev: process.env.ADMIN_TOKEN_DEV ?? '',
+
+  jwtSegredo: segredoJwt(),
+  jwtExpiracaoAcesso: process.env.JWT_EXPIRACAO_ACESSO ?? '15m',
+  refreshDiasPadrao: Number(process.env.REFRESH_DIAS_PADRAO ?? 1),
+  refreshDiasLembrar: Number(process.env.REFRESH_DIAS_LEMBRAR ?? 30),
+
+  adminEmail: process.env.ADMIN_EMAIL ?? '',
+  adminSenha: process.env.ADMIN_SENHA ?? '',
 };
