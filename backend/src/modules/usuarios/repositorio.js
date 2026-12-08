@@ -49,3 +49,13 @@ export async function criarUsuario({ nome, email, senha, telefone = null, cpf = 
 
   return usuarioPublico(buscarUsuarioPorId(Number(lastInsertRowid)));
 }
+
+export function atualizarDadosPessoais(id, { nome, telefone }) {
+  db.prepare('UPDATE usuarios SET nome = ?, telefone = ? WHERE id = ?').run(nome, telefone, id);
+  return usuarioPublico(buscarUsuarioPorId(id));
+}
+
+export async function atualizarSenha(id, novaSenha) {
+  const senhaHash = await gerarHashSenha(novaSenha);
+  db.prepare('UPDATE usuarios SET senha_hash = ? WHERE id = ?').run(senhaHash, id);
+}

@@ -50,3 +50,7 @@ export function renovarSessao(refreshToken) {
 export function encerrarSessao(refreshToken) {
   db.prepare('DELETE FROM refresh_tokens WHERE token_hash = ?').run(hashDoToken(refreshToken));
 }
+
+export function encerrarTodasSessoes(usuarioId) {
+  db.prepare('DELETE FROM refresh_tokens WHERE usuario_id = ?').run(usuarioId);
+}

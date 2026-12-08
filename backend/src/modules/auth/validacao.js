@@ -4,8 +4,9 @@ const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const SENHA_MIN = 8;
 const SENHA_MAX = 72;
 
-const somenteDigitos = (valor) => String(valor).replace(/\D/g, '');
-const ehTexto = (valor) => typeof valor === 'string';
+export const somenteDigitos = (valor) => String(valor).replace(/\D/g, '');
+export const ehTexto = (valor) => typeof valor === 'string';
+export const textoLimpo = (valor) => (ehTexto(valor) ? valor.trim().replace(/\s+/g, ' ') : '');
 
 export function cpfValido(cpf) {
   if (!/^\d{11}$/.test(cpf) || /^(\d)\1{10}$/.test(cpf)) return false;
@@ -20,7 +21,7 @@ export function cpfValido(cpf) {
   return digito(9) === Number(cpf[9]) && digito(10) === Number(cpf[10]);
 }
 
-function falhar(erros) {
+export function falhar(erros) {
   if (Object.keys(erros).length === 0) return;
   const mensagem = Object.values(erros)[0];
   const erro = new ErroHttp(400, 'DADOS_INVALIDOS', mensagem);
@@ -28,39 +29,44 @@ function falhar(erros) {
   throw erro;
 }
 
+export function lerNome(valor, erros) {
+  const nome = textoLimpo(valor);
+  if (nome.length < 3 || nome.length > 100) erros.nome = 'Informe seu nome completo.';
+  return nome;
+}
+
+export function lerTelefone(valor, erros) {
+  const telefone = ehTexto(valor) ? somenteDigitos(valor) : '';
+  if (!/^\d{10,11}$/.test(telefone)) erros.telefone = 'Informe um telefone com DDD.';
+  return telefone;
+}
+
+export function lerSenha(senha, erros, campo = 'senha') {
+  if (!ehTexto(senha) || senha.length < SENHA_MIN) {
+    erros[campo] = `A senha deve ter pelo menos ${SENHA_MIN} caracteres.`;
+  } else if (Buffer.byteLength(senha) > SENHA_MAX) {
+    erros[campo] = 'A senha é longa demais. Use uma senha mais curta.';
+  }
+  return senha;
+}
+
 export function validarCadastro(corpo = {}) {
-  const { nome, email, telefone, cpf, senha } = corpo;
   const erros = {};
 
-  const nomeLimpo = ehTexto(nome) ? nome.trim().replace(/\s+/g, ' ') : '';
-  if (nomeLimpo.length < 3 || nomeLimpo.length > 100) {
-    erros.nome = 'Informe seu nome completo.';
-  }
+  const nome = lerNome(corpo.nome, erros);
 
-  const emailLimpo = ehTexto(email) ? email.trim().toLowerCase() : '';
-  if (!EMAIL.test(emailLimpo) || emailLimpo.length > 254) {
-    erros.email = 'Informe um e-mail válido.';
-  }
+  const email = ehTexto(corpo.email) ? corpo.email.trim().toLowerCase() : '';
+  if (!EMAIL.test(email) || email.length > 254) erros.email = 'Informe um e-mail válido.';
 
-  const telefoneLimpo = ehTexto(telefone) ? somenteDigitos(telefone) : '';
-  if (!/^\d{10,11}$/.test(telefoneLimpo)) {
-    erros.telefone = 'Informe um telefone com DDD.';
-  }
+  const telefone = lerTelefone(corpo.telefone, erros);
 
-  const cpfLimpo = ehTexto(cpf) ? somenteDigitos(cpf) : '';
-  if (!cpfValido(cpfLimpo)) {
-    erros.cpf = 'Informe um CPF válido.';
-  }
+  const cpf = ehTexto(corpo.cpf) ? somenteDigitos(corpo.cpf) : '';
+  if (!cpfValido(cpf)) erros.cpf = 'Informe um CPF válido.';
 
-  if (!ehTexto(senha) || senha.length < SENHA_MIN) {
-    erros.senha = `A senha deve ter pelo menos ${SENHA_MIN} caracteres.`;
-  } else if (Buffer.byteLength(senha) > SENHA_MAX) {
-    erros.senha = 'A senha é longa demais. Use uma senha mais curta.';
-  }
+  const senha = lerSenha(corpo.senha, erros);
 
   falhar(erros);
-
-  return { nome: nomeLimpo, email: emailLimpo, telefone: telefoneLimpo, cpf: cpfLimpo, senha };
+  return { nome, email, telefone, cpf, senha };
 }
 
 export function validarLogin(corpo = {}) {

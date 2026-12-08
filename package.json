@@ -8,7 +8,8 @@
     "start": "node --env-file=.env backend/src/server.js",
     "seed": "node backend/seed.js",
     "test": "node --experimental-vm-modules node_modules/jest/bin/jest.js --runInBand",
-    "test:auth": "node --experimental-vm-modules node_modules/jest/bin/jest.js --runInBand tests/auth.test.js"
+    "test:auth": "node --experimental-vm-modules node_modules/jest/bin/jest.js --runInBand tests/auth.test.js",
+    "test:usuarios": "node --experimental-vm-modules node_modules/jest/bin/jest.js --runInBand tests/usuarios.test.js"
   },
   "repository": {
     "type": "git",

@@ -40,3 +40,5 @@ export function limparSessao() {
 }
 
 export const usuarioLogado = () => lerSessao()?.usuario ?? null;
+
+export const sessaoLembrada = () => localStorage.getItem(CHAVE) !== null;

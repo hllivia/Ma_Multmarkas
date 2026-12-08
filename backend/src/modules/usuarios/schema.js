@@ -23,5 +23,21 @@ export function criarTabelasUsuarios() {
     );
 
     CREATE INDEX IF NOT EXISTS idx_refresh_tokens_usuario ON refresh_tokens(usuario_id);
+
+    CREATE TABLE IF NOT EXISTS enderecos (
+      id INTEGER PRIMARY KEY,
+      usuario_id INTEGER NOT NULL REFERENCES usuarios(id) ON DELETE CASCADE,
+      cep TEXT NOT NULL,
+      rua TEXT NOT NULL,
+      numero TEXT NOT NULL,
+      complemento TEXT,
+      bairro TEXT NOT NULL,
+      cidade TEXT NOT NULL,
+      uf TEXT NOT NULL,
+      principal INTEGER NOT NULL DEFAULT 0,
+      criado_em TEXT NOT NULL DEFAULT (datetime('now'))
+    );
+
+    CREATE INDEX IF NOT EXISTS idx_enderecos_usuario ON enderecos(usuario_id);
   `);
 }

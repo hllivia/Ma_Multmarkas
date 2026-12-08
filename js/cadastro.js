@@ -2,6 +2,7 @@ import { api } from './api.js';
 import { concluirEntrada } from './auth.js';
 import { destinoAposLogin, enviando, marcarCampos, mostrarStatus } from './formulario.js';
 import { usuarioLogado } from './sessao.js';
+import { erroCpf, erroEmail, erroNome, erroSenha, erroTelefone, juntarErros } from './validacao.js';
 
 const formulario = document.getElementById('form-cadastro');
 const status = document.getElementById('status-cadastro');
@@ -12,29 +13,16 @@ linkLogin.search = location.search;
 
 if (usuarioLogado()) location.replace(destinoAposLogin());
 
-const somenteDigitos = (valor) => valor.replace(/\D/g, '');
-
-function cpfValido(cpf) {
-  if (!/^\d{11}$/.test(cpf) || /^(\d)\1{10}$/.test(cpf)) return false;
-  const digito = (tamanho) => {
-    let soma = 0;
-    for (let i = 0; i < tamanho; i++) soma += Number(cpf[i]) * (tamanho + 1 - i);
-    const resto = (soma * 10) % 11;
-    return resto === 10 ? 0 : resto;
-  };
-  return digito(9) === Number(cpf[9]) && digito(10) === Number(cpf[10]);
-}
-
 function validar(dados, confirmacao) {
-  const erros = {};
-  if (dados.nome.trim().length < 3) erros.nome = 'Informe seu nome completo.';
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(dados.email.trim())) erros.email = 'Informe um e-mail válido.';
-  if (!/^\d{10,11}$/.test(somenteDigitos(dados.telefone))) erros.telefone = 'Informe um telefone com DDD.';
-  if (!cpfValido(somenteDigitos(dados.cpf))) erros.cpf = 'Informe um CPF válido.';
-  if (dados.senha.length < 8) erros.senha = 'A senha deve ter pelo menos 8 caracteres.';
-  else if (new TextEncoder().encode(dados.senha).length > 72) erros.senha = 'A senha é longa demais. Use uma senha mais curta.';
-  else if (dados.senha !== confirmacao) erros.confirmacao = 'As senhas não conferem.';
-  return erros;
+  const erroDaSenha = erroSenha(dados.senha);
+  return juntarErros({
+    nome: erroNome(dados.nome),
+    email: erroEmail(dados.email),
+    telefone: erroTelefone(dados.telefone),
+    cpf: erroCpf(dados.cpf),
+    senha: erroDaSenha,
+    confirmacao: !erroDaSenha && dados.senha !== confirmacao ? 'As senhas não conferem.' : null,
+  });
 }
 
 formulario.addEventListener('submit', async (evento) => {
