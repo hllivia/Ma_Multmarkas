@@ -19,6 +19,15 @@ export const env = {
   refreshDiasPadrao: Number(process.env.REFRESH_DIAS_PADRAO ?? 1),
   refreshDiasLembrar: Number(process.env.REFRESH_DIAS_LEMBRAR ?? 30),
 
+  urlBase: process.env.URL_BASE ?? 'http://localhost:3000',
+  redefinicaoMinutos: Number(process.env.REDEFINICAO_MINUTOS ?? 60),
+
+  smtpHost: process.env.SMTP_HOST ?? '',
+  smtpPorta: Number(process.env.SMTP_PORTA ?? 587),
+  smtpUsuario: process.env.SMTP_USUARIO ?? '',
+  smtpSenha: process.env.SMTP_SENHA ?? '',
+  emailRemetente: process.env.EMAIL_REMETENTE ?? 'MA MultMarkas <nao-responda@multmarkas.local>',
+
   adminEmail: process.env.ADMIN_EMAIL ?? '',
   adminSenha: process.env.ADMIN_SENHA ?? '',
 };

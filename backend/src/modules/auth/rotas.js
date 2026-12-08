@@ -11,8 +11,15 @@ import {
   gerarHashSenha,
   usuarioPublico,
 } from '../usuarios/repositorio.js';
+import { enviarLinkDeRedefinicao, redefinirSenha } from './redefinicao.js';
 import { criarSessao, encerrarSessao, renovarSessao } from './sessoes.js';
-import { validarCadastro, validarLogin, validarRefreshToken } from './validacao.js';
+import {
+  validarCadastro,
+  validarEsqueciSenha,
+  validarLogin,
+  validarRedefinirSenha,
+  validarRefreshToken,
+} from './validacao.js';
 
 export const rotasAuth = Router();
 
@@ -67,4 +74,23 @@ rotasAuth.post('/auth/logout', (req, res) => {
 
 rotasAuth.get('/auth/me', autenticar, (req, res) => {
   res.json(usuarioPublico(buscarUsuarioPorId(req.usuario.id)));
+});
+
+rotasAuth.post('/auth/esqueci-senha', (req, res) => {
+  const { email } = validarEsqueciSenha(req.body);
+  const usuario = buscarUsuarioPorEmail(email);
+
+  if (usuario) {
+    enviarLinkDeRedefinicao(usuario).catch((erro) => {
+      console.error('Falha ao enviar o e-mail de redefinição:', erro.message);
+    });
+  }
+
+  res.json({ mensagem: 'Se o e-mail estiver cadastrado, enviaremos um link para redefinir a senha.' });
+});
+
+rotasAuth.post('/auth/redefinir-senha', async (req, res) => {
+  const { token, novaSenha } = validarRedefinirSenha(req.body);
+  await redefinirSenha(token, novaSenha);
+  res.json({ mensagem: 'Senha redefinida. Entre com a nova senha.' });
 });

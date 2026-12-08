@@ -86,3 +86,20 @@ export function validarRefreshToken(corpo = {}) {
   }
   return refreshToken;
 }
+
+
+export function validarEsqueciSenha(corpo = {}) {
+  const email = ehTexto(corpo.email) ? corpo.email.trim().toLowerCase() : '';
+  if (!EMAIL.test(email) || email.length > 254) falhar({ email: 'Informe um e-mail válido.' });
+  return { email };
+}
+
+export function validarRedefinirSenha(corpo = {}) {
+  const erros = {};
+  if (!ehTexto(corpo.token) || !/^[0-9a-f]{64}$/.test(corpo.token)) {
+    erros.token = 'O link de redefinição é inválido.';
+  }
+  const novaSenha = lerSenha(corpo.novaSenha, erros, 'novaSenha');
+  falhar(erros);
+  return { token: corpo.token, novaSenha };
+}

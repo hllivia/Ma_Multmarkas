@@ -98,6 +98,33 @@ Erros: 401 `REFRESH_INVALIDO`.
 
 Corpo: `{ "refreshToken": "..." }`. Resposta 204.
 
+## POST /api/auth/esqueci-senha  (pronto)
+
+Corpo: `{ "email": "maria@exemplo.com" }`
+
+Resposta 200, sempre a mesma exista ou não conta com o e-mail (não revela quais e-mails estão cadastrados):
+`{ "mensagem": "Se o e-mail estiver cadastrado, enviaremos um link para redefinir a senha." }`
+
+Quando a conta existe, o servidor gera um token aleatório (o banco guarda só o hash), válido por
+`REDEFINICAO_MINUTOS` (60 por padrão), e envia por e-mail o link
+`{URL_BASE}/pages/redefinir-senha.html?token=...`. Um novo pedido invalida o link anterior.
+
+Sem `SMTP_HOST` no `.env`, o e-mail não sai: ele é impresso no console do servidor (modo desenvolvimento).
+Com `SMTP_HOST`, `SMTP_PORTA`, `SMTP_USUARIO` e `SMTP_SENHA` preenchidos, o envio é feito pelo Nodemailer.
+
+Erros: 400 `DADOS_INVALIDOS`.
+
+## POST /api/auth/redefinir-senha  (pronto)
+
+Corpo: `{ "token": "...", "novaSenha": "outraSenha123" }`
+
+Resposta 200: `{ "mensagem": "Senha redefinida. Entre com a nova senha." }`
+
+O link só vale uma vez. Ao redefinir, todas as sessões abertas da conta são encerradas.
+
+Erros: 400 `DADOS_INVALIDOS` (token malformado ou senha fora das regras) e
+400 `TOKEN_REDEFINICAO_INVALIDO` (token desconhecido, já usado ou expirado).
+
 ## GET /api/auth/me  (pronto)
 
 Protegida. Resposta 200: `Usuario`.
