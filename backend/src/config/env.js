@@ -30,6 +30,12 @@ export const env = {
   smtpSenha: process.env.SMTP_SENHA ?? '',
   emailRemetente: process.env.EMAIL_REMETENTE ?? 'MA MultMarkas <nao-responda@multmarkas.local>',
 
+  limiteLoginTentativas: Number(process.env.LIMITE_LOGIN_TENTATIVAS ?? 10),
+  limiteLoginJanelaMinutos: Number(process.env.LIMITE_LOGIN_JANELA_MINUTOS ?? 15),
+  limiteCadastrosPorHora: Number(process.env.LIMITE_CADASTROS_POR_HORA ?? 20),
+  limiteRecuperacaoPorHora: Number(process.env.LIMITE_RECUPERACAO_POR_HORA ?? 10),
+  limiteContatoPorHora: Number(process.env.LIMITE_CONTATO_POR_HORA ?? 10),
+
   adminEmail: process.env.ADMIN_EMAIL ?? '',
   adminSenha: process.env.ADMIN_SENHA ?? '',
 };

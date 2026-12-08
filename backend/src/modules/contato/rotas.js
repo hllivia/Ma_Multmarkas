@@ -1,12 +1,13 @@
 import { Router } from 'express';
 import { db } from '../../config/banco.js';
 import { env } from '../../config/env.js';
+import { limitarContato } from '../../middlewares/limites.js';
 import { enviarEmail } from '../auth/email.js';
 import { validarContato } from './validacao.js';
 
 export const rotasContato = Router();
 
-rotasContato.post('/contato', (req, res) => {
+rotasContato.post('/contato', limitarContato, (req, res) => {
   const { nome, email, mensagem } = validarContato(req.body);
 
   const { lastInsertRowid } = db
