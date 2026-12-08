@@ -1,4 +1,6 @@
 import { api } from './api.js';
+import { mesclarCarrinhoServidor, prepararItensMesclagem } from './carrinho-api.js';
+import { limparCarrinho, obterCarrinho } from './carrinho-service.js';
 import { destinoAposLogin } from './formulario.js';
 import { lerSessao, limparSessao, salvarSessao } from './sessao.js';
 
@@ -13,25 +15,13 @@ export async function sair(destino = '/') {
   location.assign(destino);
 }
 
-async function carregarModulosCarrinho() {
-  try {
-    return await Promise.all([import('/js/carrinho-service.js'), import('/js/carrinho-api.js')]);
-  } catch {
-    return null;
-  }
-}
-
 export async function mesclarCarrinhoVisitante() {
-  const modulos = await carregarModulosCarrinho();
-  if (!modulos) return;
-
-  const [carrinho, carrinhoApi] = modulos;
-  const itensVisitante = carrinho.obterCarrinho();
+  const itensVisitante = obterCarrinho();
   if (itensVisitante.length === 0) return;
 
-  const itens = await carrinhoApi.prepararItensMesclagem(itensVisitante, (id) => api.get(`/produtos/${id}`));
-  await carrinhoApi.mesclarCarrinhoServidor(lerSessao().tokenAcesso, itens);
-  carrinho.limparCarrinho();
+  const itens = await prepararItensMesclagem(itensVisitante, (id) => api.get(`/produtos/${id}`));
+  await mesclarCarrinhoServidor(itens);
+  limparCarrinho();
 }
 
 export async function concluirEntrada(sessao, lembrar = false) {

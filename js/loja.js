@@ -1,5 +1,6 @@
 import { api } from './api.js';
 import './header.js';
+import './carrinho-header.js';
 
 function criarP(texto) {
   const p = document.createElement('p');
@@ -59,7 +60,7 @@ async function iniciar() {
     preencherRodape(config);
     preencherContato(config);
   } catch {
-    // Se a API falhar, o texto que já está escrito no HTML continua valendo.
+    return;
   }
 }
 
