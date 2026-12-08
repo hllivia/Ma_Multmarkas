@@ -22,6 +22,8 @@ export const env = {
   urlBase: process.env.URL_BASE ?? 'http://localhost:3000',
   redefinicaoMinutos: Number(process.env.REDEFINICAO_MINUTOS ?? 60),
 
+  contatoEmail: process.env.CONTATO_EMAIL ?? 'loja@multmarkas.local',
+
   smtpHost: process.env.SMTP_HOST ?? '',
   smtpPorta: Number(process.env.SMTP_PORTA ?? 587),
   smtpUsuario: process.env.SMTP_USUARIO ?? '',
