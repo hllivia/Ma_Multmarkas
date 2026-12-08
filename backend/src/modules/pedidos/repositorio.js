@@ -63,6 +63,15 @@ export function buscarPedidoDoUsuario(usuarioId, pedidoId) {
   return montarPedido(linha);
 }
 
+export function listarPedidosDoUsuario(usuarioId, { page = 1, limit = 10 } = {}) {
+  const { total } = db.prepare('SELECT COUNT(*) AS total FROM pedidos WHERE usuario_id = ?').get(usuarioId);
+  const linhas = db
+    .prepare('SELECT * FROM pedidos WHERE usuario_id = ? ORDER BY id DESC LIMIT ? OFFSET ?')
+    .all(usuarioId, limit, (page - 1) * limit);
+
+  return { itens: linhas.map(montarPedido), total, page };
+}
+
 export function calcularFreteDoUsuario(usuarioId, enderecoId) {
   return calcularFrete(buscarEnderecoDoUsuario(usuarioId, enderecoId));
 }

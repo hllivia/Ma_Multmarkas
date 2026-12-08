@@ -342,3 +342,48 @@
     .account-grid,
     .account-card .address-form { grid-template-columns: 1fr; }
 }
+
+.order-list { display: grid; gap: 12px; }
+
+.order-card {
+    display: grid;
+    gap: 12px;
+    padding: 16px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+}
+
+.order-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 16px;
+}
+
+.order-status {
+    padding: 2px 10px;
+    border-radius: 999px;
+    background: var(--line);
+    font-size: var(--text-sm);
+}
+
+.order-status-pago,
+.order-status-enviado,
+.order-status-entregue { background: #e3f1e6; }
+
+.order-status-cancelado { background: #f6dcd8; }
+
+.order-detail { display: grid; gap: 8px; padding-top: 8px; font-size: var(--text-sm); }
+
+.order-items {
+    display: grid;
+    gap: 4px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.order-items li { display: flex; justify-content: space-between; gap: 12px; }
+
+.order-actions { display: flex; flex-wrap: wrap; gap: 8px; }

@@ -70,3 +70,14 @@ Outros erros: 400 `DADOS_INVALIDOS`, 404 `PEDIDO_NAO_ENCONTRADO`, 409 `PEDIDO_NA
 ## POST /api/pedidos/:id/simular-pix
 
 Sem corpo. Aprova o pagamento Pix pendente. Resposta 200 com o Pedido `pago`. Mesmos erros 404/409 acima.
+
+## GET /api/pedidos (F10)
+
+Lista os pedidos do cliente logado, do mais novo para o mais antigo.
+Query: `page` (padrão 1) e `limit` (padrão 10, máximo 50). Resposta 200: `{ "itens": [Pedido], "total": 2, "page": 1 }`
+
+## GET /api/pedidos/:id (F10)
+
+Detalhe de um pedido do cliente logado (formato Pedido). Pedido de outro cliente responde 404 `PEDIDO_NAO_ENCONTRADO`.
+
+No front, a seção "Meus pedidos" de `pages/minha-conta.html` usa essas rotas (`js/pedidos.js` desenha os cartões).
