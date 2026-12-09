@@ -25,7 +25,7 @@ app.use(express.json());
 for (const pasta of ['css', 'img', 'js', 'pages', 'uploads']) {
   app.use(`/${pasta}`, express.static(join(RAIZ, pasta)));
 }
-app.get('/', (req, res) => res.sendFile(join(RAIZ, 'index.html')));
+app.get(['/', '/index.html'], (req, res) => res.sendFile(join(RAIZ, 'index.html')));
 
 app.use('/api', rotasCatalogo);
 app.use('/api', rotasConfig);
